@@ -312,6 +312,9 @@ document.addEventListener('pointermove',e=>{const g=gAmp();if(!arr||e.pointerId!
 for(const t of['pointerup','pointercancel'])document.addEventListener(t,e=>{if(!arr||e.pointerId!=arr.id)return;const l=EST[alvo()?.[0]],k=l?l.findIndex(x=>!x[2]):-1;arr=null;if(k<0)return;if(t=='pointerup')l[k][2]=1;else l.splice(k,1);estudos()});
 // no toque, o navegador às vezes engole o clique logo depois de um arraste; por isso vale o soltar do dedo
 $('ac').onclick=$('ac').onpointerup=e=>{const b=e.target.closest('.sl button');if(!b||b.disabled||arr?.on||(e.type=='click')==(e.pointerType=='touch'))return;const l=EST[alvo()[0]];l.splice(b.dataset.tira,1);estudos()};
+// mesmo cuidado para os outros botões da tela cheia: se o clique do toque não vier, ele é feito aqui
+let tq=0;$('amp').addEventListener('pointerup',e=>{const b=e.target.closest('button');clearTimeout(tq);if(b&&e.pointerType=='touch'&&!arr?.on&&document.elementFromPoint(e.clientX,e.clientY)?.closest('button')==b)tq=setTimeout(()=>b.isConnected&&b.click(),350)},true);
+$('amp').addEventListener('click',()=>clearTimeout(tq),true);
 $('ml').onclick=()=>{EST[alvo()[0]]=[];estudos()};addEventListener('resize',()=>{if(amp>=0)estudos()});
 // [indicador no Olinda, rótulo, legenda, sinal, sufixo, casas]
 const F=[['IPCA','IPCA','% a.a.',-1,'%',2],['IGP-M','IGP-M','% a.a.',-1,'%',2],['Selic','SELIC','% a.a. · fim do período',-1,'%',2],['PIB Total','PIB','var. real · % a.a.',1,'%',2],['Câmbio','CÂMBIO','USD/BRL · fim do período',-1,'',2],['Conta corrente','CONTA CORRENTE','US$ bilhões',1,'',1],['Dívida líquida do setor público','DÍVIDA LÍQ.','setor público · % PIB',-1,'%',1]];
