@@ -90,7 +90,7 @@ main .l{font-family:var(--sans);letter-spacing:0}.bs{display:flex;align-items:ce
 .me{font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:1.15}.me small{font-size:14px;letter-spacing:0;margin-top:4px}.cfp{font-weight:500}.top{padding:20px 20px 18px}.as{font-size:17px;font-weight:600;color:var(--ink);letter-spacing:-.01em}.rod .as{margin-bottom:6px}#amp .as{margin-top:18px;font-size:19px;text-align:right}
 @container(max-width:560px){.me{font-size:23px}.top{padding:14px 16px}}
 /* azul-petróleo nos detalhes */
-.me{border-left:5px solid #17718a;padding-left:14px}.jn button[aria-pressed=true]{background:#0d4757;color:#fff}nav button[aria-selected=true]{background:#0d4757;color:#fff;border-color:#0d4757;border-radius:8px 8px 0 0}.lig{border-color:#1f8199}#ch.vz::after{content:'Nenhum gráfico aberto. Clique em um quadro do resumo para mostrar.';grid-column:1/-1;color:var(--mu,#a3a3a3);font-size:14px;padding:8px 0}
+.me{border-left:5px solid #17718a;padding-left:14px}.jn button[aria-pressed=true]{background:#0d4757;color:#fff}nav button[aria-selected=true]{background:#0d4757;color:#fff;border-color:#0d4757;border-radius:8px 8px 0 0}.lig{border-color:#1f8199}#so{align-items:center;gap:6px;margin-top:12px}#so .d{margin-right:4px}#so button{border:1px solid #333}@container(max-width:560px){#so{margin:12px 0 0;order:0}}
 #av{color:#b9a5a5;font-size:12px;cursor:help;white-space:nowrap}
 .rod{padding:4px 34px 28px;color:#8a8a8a;font-size:12px;line-height:1.6;max-width:1100px}@container(max-width:560px){.rod{padding:4px 22px 24px}}
 #amp{position:fixed;inset:0;z-index:40;background:#000;padding:28px 40px;overflow:auto}#amp .hd{margin-bottom:8px}#amp h2{font-size:24px}#amp .n{font-size:46px}#amp .d{font-size:16px}#amp .x{font-size:15px}#amp .gx svg{height:max(200px,calc(100vh - 310px))}#amp .jn button{font-size:14px}
@@ -101,8 +101,8 @@ main .l{font-family:var(--sans);letter-spacing:0}.bs{display:flex;align-items:ce
 <div id="app">
 <header class="top"><div class="me">Renan Kaufmann Schneider, <span class="cfp">CFP®</span><small>Painel de mercado</small></div><nav id="abas" role="tablist"></nav><div class="st"><span id="av" tabindex="0" hidden></span><span id="hr"></span><button id="rf" aria-label="Atualizar" title="Atualizar">↻</button><button id="tel" aria-pressed="false">Celular</button></div></header>
 <main>
-<section><div class="hd"><h2 id="t1">Indicadores</h2><span class="d" id="dica" hidden>Clique em um quadro para mostrar ou esconder o gráfico dele</span></div><div class="k" id="kp"></div><div class="ft" id="r1"></div></section>
-<section><div class="hd"><h2>Históricos<span class="per" id="bt"></span></h2><div class="ctl"><div class="br" id="br" title="Arraste para mudar o período"><div id="bx"></div><input type="range" id="b0" min="0" max="1000" aria-label="Início do período"><input type="range" id="b1" min="0" max="1000" aria-label="Fim do período"></div><div class="jn" id="win" role="group" aria-label="Período"></div></div></div><div class="h" id="ch"></div><div class="ft" id="r2"></div></section>
+<section><div class="hd"><h2>Resumo</h2><span class="d">Clique em um indicador para ver o histórico dele</span></div><div class="k" id="kp"></div><div class="jn" id="so" role="group" aria-label="Bolsas" hidden></div><div class="ft" id="r1"></div></section>
+<section id="fh" hidden><div class="hd"><h2>Históricos<span class="per" id="bt"></span></h2><div class="ctl"><div class="br" id="br" title="Arraste para mudar o período"><div id="bx"></div><input type="range" id="b0" min="0" max="1000" aria-label="Início do período"><input type="range" id="b1" min="0" max="1000" aria-label="Fim do período"></div><div class="jn" id="win" role="group" aria-label="Período"></div></div></div><div class="h" id="ch"></div><div class="ft" id="r2"></div></section>
 <section id="fs1" hidden></section>
 <section id="fs"><div class="hd"><h2>Boletim Focus · projeções de mercado</h2></div><div id="fc"></div><div class="ft"><span><span class="up">Verde</span>: melhora</span><span><span class="dn">Vermelho</span>: piora</span><span>Cinza: estável</span><span>Gráficos, variações e cores: últimas 4 semanas.</span><span id="ft"></span></div></section>
 </main>
@@ -177,8 +177,8 @@ let reg='Brasil',run=0;
 const NOME={SELIC:'Selic','IPCA 12M':'IPCA 12 meses','USD/BRL':'Dólar',IBOV:'Ibovespa','DI 5 ANOS':'Juros 5 anos (DI)','NTN-B PRINCIPAL':'NTN-B Principal','FED FUNDS · FAIXA':'Juros do Fed','CPI 12M':'Inflação EUA (CPI)','PCE 12M':'Inflação EUA (PCE)',PAYROLL:'Empregos (Payroll)',DXY:'Dólar global (DXY)','TREASURY 10 ANOS':'Juros EUA 10 anos',NASDAQ:'Nasdaq','BCE DEPÓSITO':'Juros do BCE','HICP 12M':'Inflação zona do euro',DESEMPREGO:'Desemprego','EUR/BRL':'Euro em reais','EUR/USD':'Euro em dólares','10 ANOS · EURO AAA':'Juros euro 10 anos'},nm=x=>NOME[x]||x;
 // só nos históricos, sem quadro no resumo. Ficam no fim da lista de cada aba
 const SOH=['S&P 500','NASDAQ'];
-// EUA e Europa: o clique no quadro mostra ou esconde o gráfico. Aqui, os que começam abertos
-const SEL={'Estados Unidos':['FED FUNDS · FAIXA','CPI 12M','PCE 12M','PAYROLL'],Europa:['BCE DEPÓSITO','HICP 12M','10 ANOS · EURO AAA']};
+// O clique no quadro mostra ou esconde o gráfico. As abas abrem sem nenhum
+const SEL={Brasil:[],'Estados Unidos':[],Europa:[]};
 // ---- Probabilidades do Fed (método do CME FedWatch, calculado aqui a partir dos futuros de Fed Funds) ----
 // Datas de decisão do Fed. A reunião de outubro/2027 não decide juros, por isso fica fora. Atualizar quando o Fed divulgar 2028.
 const FOMC='2026-10-28 2026-12-09 2027-01-27 2027-03-17 2027-04-28 2027-06-09 2027-07-28 2027-09-15 2027-11-17 2028-01-26';
@@ -235,14 +235,17 @@ $('bx').onpointerdown=e=>{const[a,b]=per,q=$('br').getBoundingClientRect(),m=t=>
 $('bx').onpointerup=$('bx').onpointercancel=()=>{$('bx').onpointermove=null};
 $('win').innerHTML=JAN.map(([v,l,c])=>`<button id="j${v*100}" data-j="${v}" aria-label="${l}" title="${l}">${c}</button>`).join('');$('aw').innerHTML=$('win').innerHTML.replace(/ id="[^"]*"/g,'');marcaJan();
 function regra(){const c={Brasil:'No Ibovespa','Estados Unidos':'Nas bolsas (S&amp;P 500 e Nasdaq)'}[reg],r=`<span><span class="dn">Vermelho</span>: alta</span><span><span class="up">Verde</span>: queda</span>${c?`<span>${c} é o contrário: alta em verde, queda em vermelho.</span>`:''}`;
- $('r1').innerHTML=SEL[reg]?'':r;$('t1').textContent=SEL[reg]?'Resumo':'Indicadores';$('dica').hidden=!SEL[reg];$('r2').innerHTML=r+'<span>A cor de cada gráfico compara o início e o fim do período escolhido.</span>'}
-function marcaSel(){R[reg].forEach(([x],i)=>{const so=SOH.includes(x),on=so||!SEL[reg]||SEL[reg].includes(x),k=$('kp').children[i];$('ch').children[i].hidden=!on;if(k&&SEL[reg]){k.classList.toggle('lig',on);k.setAttribute('aria-pressed',on)}});$('ch').classList.toggle('vz',[...$('ch').children].every(x=>x.hidden))}
+ $('r1').innerHTML=r;$('r2').innerHTML=r+'<span>A cor de cada gráfico compara o início e o fim do período escolhido.</span>'}
+// o histórico só existe na tela quando há algum gráfico aberto; sem ele, a legenda de cores fica no resumo
+function marcaSel(){const l=SEL[reg];R[reg].forEach(([x],i)=>{$('ch').children[i].hidden=!l.includes(x)});
+ document.querySelectorAll('#kp [data-s],#so [data-s]').forEach(k=>{const on=l.includes(k.dataset.s);k.classList.toggle('lig',on);k.setAttribute('aria-pressed',on)});$('fh').hidden=!l.length;$('r1').hidden=!!l.length}
 function alterna(k){const l=SEL[reg],n=k.dataset.s,i=l.indexOf(n);if(i<0)l.push(n);else l.splice(i,1);marcaSel()}
-$('kp').onclick=e=>{const k=e.target.closest('[data-s]');if(k)alterna(k)};
+$('kp').onclick=$('so').onclick=e=>{const k=e.target.closest('[data-s]');if(k)alterna(k)};
 $('kp').onkeydown=e=>{if(e.target.dataset.s&&/^(Enter| )$/.test(e.key)){e.preventDefault();alterna(e.target)}};
 function load(keep){const n=++run,list=R[reg],[A,B]=per,w=(A-B)/12,nj=JAN.find(x=>!B&&x[0]*12==A);$('fs').hidden=reg!='Brasil';regra();
- if(keep!==true){$('kp').style.setProperty('--n',list.filter(x=>!SOH.includes(x[0])).length);$('ch').classList.toggle('semv',!!SEL[reg]);
-  $('kp').innerHTML=list.filter(x=>!SOH.includes(x[0])).map(([x])=>`<div class="c" tabindex="0" data-n="${esc(nm(x))}" data-e="${esc(EXP[x])}"${SEL[reg]?` role="button" data-s="${esc(x)}"`:''}><div class="l">${esc(nm(x))}<span class="i" aria-hidden="true">i</span></div><div class="cp"><div class="n">...</div></div></div>`).join('');
+ if(keep!==true){$('kp').style.setProperty('--n',list.filter(x=>!SOH.includes(x[0])).length);$('ch').classList.add('semv');
+  const so=list.filter(x=>SOH.includes(x[0]));$('so').hidden=!so.length;$('so').innerHTML=so.length?'<span class="d">Bolsas</span>'+so.map(([x])=>`<button data-s="${esc(x)}">${esc(nm(x))}</button>`).join(''):'';
+  $('kp').innerHTML=list.filter(x=>!SOH.includes(x[0])).map(([x])=>`<div class="c" tabindex="0" data-n="${esc(nm(x))}" data-e="${esc(EXP[x])}" role="button" data-s="${esc(x)}"><div class="l">${esc(nm(x))}<span class="i" aria-hidden="true">i</span></div><div class="cp"><div class="n">...</div></div></div>`).join('');
   $('ch').innerHTML=list.map(([x],i)=>`<div class="c${SOH.includes(x)?' vn':''}"><div class="l">${esc(nm(x))}<span class="bs"><button class="ex" data-x="${i}" aria-label="Ampliar ${esc(nm(x))}" title="Ampliar"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2h4v4M6 14H2v-4M14 2 9.5 6.5M2 14l4.5-4.5"/></svg></button>${inf(esc(nm(x)),EXP[x])}</span></div><div class="cp"><div class="n">...</div></div></div>`).join('');marcaSel()}
  const atr=[],cs=t=>t=='m'?0:2;Promise.all(list.map(async([name,t,s,fn],i)=>{const k=$('kp').children[i]?.querySelector('.cp')||document.createElement('div'),c=$('ch').children[i].querySelector('.cp');try{
   const ipca=name=='IPCA 12M',faixa=name.startsWith('FED'),passo=degrau(name),mes=mensal(name);
@@ -327,7 +330,7 @@ const aberta=Date.now(),auto=()=>LOCAL&&Date.now()-aberta>18e5&&!$('fwt')?.value
 setInterval(auto,3e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)auto()});
 $('win').onclick=e=>{const b=e.target.closest('button');if(b)muda(b.dataset.j*12,0)};$('rf').onclick=()=>LOCAL?recarrega():sync();
 let volta=null;try{volta=JSON.parse(sessionStorage.getItem('volta'));sessionStorage.removeItem('volta')}catch(e){}
-if(volta&&R[volta[0]]){reg=volta[0];for(const r in SEL)if(volta[5]?.[r]?.length)SEL[r]=volta[5][r].filter(x=>!SOH.includes(x));if(Array.isArray(volta[1])){per=volta[1];marcaJan()}if(volta[3])$('tel').click()}
+if(volta&&R[volta[0]]){reg=volta[0];for(const r in SEL)if(volta[5]?.[r]?.length)SEL[r]=volta[5][r];if(Array.isArray(volta[1])){per=volta[1];marcaJan()}if(volta[3])$('tel').click()}
 abas();market();load();focus();hora();
 if(volta)setTimeout(()=>{scrollTo(0,volta[2]);$('app').scrollTop=volta[4]},400);
 </script></body></html>
