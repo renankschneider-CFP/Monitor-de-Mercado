@@ -254,8 +254,11 @@ cd .. && rm -rf "$1"; exit 0' _ >/dev/null 2>&1; : > fim.pre`);
       const resolvidos = novos.length ? pedir.filter(d => feitos.has(curto(d)) && !com.has(d) && Date.parse(hoje) - Date.parse(d) > 5 * 864e5) : [];
       // dia antigo (fora dos 9 anos) que falha 3 vezes enquanto outros chegam: a B3 não tem o arquivo
       const comErro = new Set(arq.filter(f => f.endsWith('.erro')).map(f => f.split('.')[0]));
-      if (novos.length || arq.some(f => f.endsWith('.vazio')) || linhas.some(l => l.startsWith('OK'))) // a rede está funcionando
-        for (const d of pedir) if (comErro.has(curto(d)) && Date.parse(d) < Date.parse(hoje) - ANOS_DI * 365.25 * 864e5) falhas[d] = (falhas[d] || 0) + 1;
+      const antigoDi = d => Date.parse(d) < Date.parse(hoje) - ANOS_DI * 365.25 * 864e5;
+      // Se dias mais novos, que existem, também falharam, a B3 só limitou os pedidos (cerca de 100 por rodada): não conta contra ninguém.
+      if (pedir.some(d => comErro.has(curto(d)) && !antigoDi(d))) for (const d in falhas) delete falhas[d];
+      else if (novos.length || arq.some(f => f.endsWith('.vazio')) || linhas.some(l => l.startsWith('OK'))) // a rede está funcionando
+        for (const d of pedir) if (comErro.has(curto(d)) && antigoDi(d)) falhas[d] = (falhas[d] || 0) + 1;
       novo.di5falhas = falhas;
       novo.di5vazios = vazios.concat(resolvidos).filter(d => d >= inicio);
       const falta = diasDi(inicio, hoje, new Set(novo.di5vazios.concat(s.map(x => x[0]), desisti()))).filter(d => Date.parse(hoje) - Date.parse(d) > 5 * 864e5).length;
