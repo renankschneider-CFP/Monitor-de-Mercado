@@ -90,7 +90,7 @@ main .l{font-family:var(--sans);letter-spacing:0}.bs{display:flex;align-items:ce
 .me{font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:1.15}.me small{font-size:14px;letter-spacing:0;margin-top:4px}.cfp{font-weight:500}.top{padding:20px 20px 18px}.as{font-size:17px;font-weight:600;color:var(--ink);letter-spacing:-.01em}.rod .as{margin-bottom:6px}#amp .as{margin-top:18px;font-size:19px;text-align:right}
 @container(max-width:560px){.me{font-size:23px}.top{padding:14px 16px}}
 /* azul-petróleo nos detalhes */
-.me{border-left:5px solid #17718a;padding-left:14px}.jn button[aria-pressed=true]{background:#0d4757;color:#fff}nav button[aria-selected=true]{background:#0d4757;color:#fff;border-color:#0d4757;border-radius:8px 8px 0 0}.lig{border-color:#1f8199}
+.me{border-left:5px solid #17718a;padding-left:14px}.jn button[aria-pressed=true]{background:#0d4757;color:#fff}nav button[aria-selected=true]{background:#0d4757;color:#fff;border-color:#0d4757;border-radius:8px 8px 0 0}.lig{border-color:#1f8199}#ch.vz::after{content:'Nenhum gráfico aberto. Clique em um quadro do resumo para mostrar.';grid-column:1/-1;color:var(--mu,#a3a3a3);font-size:14px;padding:8px 0}
 #av{color:#b9a5a5;font-size:12px;cursor:help;white-space:nowrap}
 .rod{padding:4px 34px 28px;color:#8a8a8a;font-size:12px;line-height:1.6;max-width:1100px}@container(max-width:560px){.rod{padding:4px 22px 24px}}
 #amp{position:fixed;inset:0;z-index:40;background:#000;padding:28px 40px;overflow:auto}#amp .hd{margin-bottom:8px}#amp h2{font-size:24px}#amp .n{font-size:46px}#amp .d{font-size:16px}#amp .x{font-size:15px}#amp .gx svg{height:max(200px,calc(100vh - 310px))}#amp .jn button{font-size:14px}
@@ -236,8 +236,8 @@ $('bx').onpointerup=$('bx').onpointercancel=()=>{$('bx').onpointermove=null};
 $('win').innerHTML=JAN.map(([v,l,c])=>`<button id="j${v*100}" data-j="${v}" aria-label="${l}" title="${l}">${c}</button>`).join('');$('aw').innerHTML=$('win').innerHTML.replace(/ id="[^"]*"/g,'');marcaJan();
 function regra(){const c={Brasil:'No Ibovespa','Estados Unidos':'Nas bolsas (S&amp;P 500 e Nasdaq)'}[reg],r=`<span><span class="dn">Vermelho</span>: alta</span><span><span class="up">Verde</span>: queda</span>${c?`<span>${c} é o contrário: alta em verde, queda em vermelho.</span>`:''}`;
  $('r1').innerHTML=SEL[reg]?'':r;$('t1').textContent=SEL[reg]?'Resumo':'Indicadores';$('dica').hidden=!SEL[reg];$('r2').innerHTML=r+'<span>A cor de cada gráfico compara o início e o fim do período escolhido.</span>'}
-function marcaSel(){R[reg].forEach(([x],i)=>{const so=SOH.includes(x),on=so||!SEL[reg]||SEL[reg].includes(x),k=$('kp').children[i];$('ch').children[i].hidden=!on;if(k&&SEL[reg]){k.classList.toggle('lig',on);k.setAttribute('aria-pressed',on)}})}
-function alterna(k){const l=SEL[reg],n=k.dataset.s,i=l.indexOf(n);if(i<0)l.push(n);else if(l.length>1)l.splice(i,1);marcaSel()}
+function marcaSel(){R[reg].forEach(([x],i)=>{const so=SOH.includes(x),on=so||!SEL[reg]||SEL[reg].includes(x),k=$('kp').children[i];$('ch').children[i].hidden=!on;if(k&&SEL[reg]){k.classList.toggle('lig',on);k.setAttribute('aria-pressed',on)}});$('ch').classList.toggle('vz',[...$('ch').children].every(x=>x.hidden))}
+function alterna(k){const l=SEL[reg],n=k.dataset.s,i=l.indexOf(n);if(i<0)l.push(n);else l.splice(i,1);marcaSel()}
 $('kp').onclick=e=>{const k=e.target.closest('[data-s]');if(k)alterna(k)};
 $('kp').onkeydown=e=>{if(e.target.dataset.s&&/^(Enter| )$/.test(e.key)){e.preventDefault();alterna(e.target)}};
 function load(keep){const n=++run,list=R[reg],[A,B]=per,w=(A-B)/12,nj=JAN.find(x=>!B&&x[0]*12==A);$('fs').hidden=reg!='Brasil';regra();
