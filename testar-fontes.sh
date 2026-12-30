@@ -9,9 +9,10 @@ printf '| Fonte | Resultado | HTTP | Bytes | Segundos |\n|---|---|---|---|---|\n
 
 # testar NOME TEXTO_ESPERADO URL: aprovada só com HTTP 200 e o conteúdo esperado (página de bloqueio não conta).
 testar() {
-  local info http bytes seg r
+  local info http bytes seg r ua=(-A 'Mozilla/5.0')
+  case "$3" in *stlouisfed.org*) ua=();; esac # o FRED pode não responder a quem se identifica só como Mozilla/5.0
   rm -f "$T/r"
-  info=$(curl -sSL --retry 1 --connect-timeout 15 --max-time 120 -A 'Mozilla/5.0' -o "$T/r" -w '%{http_code} %{size_download} %{time_total}' "$3" 2>"$T/e")
+  info=$(curl -sSL --retry 1 --connect-timeout 15 --max-time 120 "${ua[@]}" -o "$T/r" -w '%{http_code} %{size_download} %{time_total}' "$3" 2>"$T/e")
   read -r http bytes seg <<< "$info"
   if [ "$http" = 200 ] && LC_ALL=C grep -aqE "$2" "$T/r"; then r=OK
   else r=FALHOU; FALHAS=$((FALHAS + 1)); fi
@@ -41,9 +42,17 @@ testar 'Tesouro: NTN-B 2050' 'Tesouro IPCA\+ com Juros Semestrais;15/08/2050;' '
 testar 'Banco Central: séries' '"valor"' "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados?formato=json&dataInicial=$BR&dataFinal=$HOJE"
 testar 'Banco Central: Focus' 'Mediana' 'https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais?$top=1&$format=json'
 testar 'Fed de St. Louis' 'DGS10' "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=$INI"
-testar 'BCE: €STR' 'OBS_VALUE' "https://data-api.ecb.europa.eu/service/data/EST/B.EU000A2X2A25.WT?format=csvdata&detail=dataonly&startPeriod=$INI"
+testar 'BCE: curva de 10 anos' 'OBS_VALUE' "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y?format=csvdata&detail=dataonly&startPeriod=$INI"
+testar 'Fed de St. Louis: CPI' 'CPIAUCNS' "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNS&cosd=$((ANO - 1))-01-01"
+testar 'BCE: juros' 'OBS_VALUE' "https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata&detail=dataonly&startPeriod=$INI"
 testar 'BCE: câmbio' '^PK' 'https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip'
 testar 'Eurostat: inflação' '"value"' "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?format=JSON&freq=M&unit=RCH_A&coicop18=TOTAL&geo=EA&sinceTimePeriod=$((ANO - 1))-01"
+
+# Diagnóstico: quais formas de identificação o FRED aceita (as mesmas do robô). Não conta como falha.
+for f in '' "-A|Mozilla/5.0 (compatible; painel-mercado/1.0)" '--http1.1' '-A|Mozilla/5.0'; do
+  IFS='|' read -ra op <<< "$f"
+  printf 'FRED com [%s]: %s\n' "$f" "$(curl -sSL --connect-timeout 8 --max-time 12 "${op[@]}" -o /dev/null -w 'HTTP %{http_code}, %{size_download} bytes' "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PAYEMS&cosd=$((ANO - 1))-01-01" 2>&1 | tr '\n' ' ')"
+done
 
 echo "Falhas: $FALHAS"
 [ "$FALHAS" = 0 ]
