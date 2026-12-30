@@ -95,6 +95,9 @@ main .l{font-family:var(--sans);letter-spacing:0}.bs{display:flex;align-items:ce
 .rod{padding:4px 34px 28px;color:#8a8a8a;font-size:12px;line-height:1.6;max-width:1100px}@container(max-width:560px){.rod{padding:4px 22px 24px}}
 #amp{position:fixed;inset:0;z-index:40;background:#000;padding:28px 40px;overflow:auto}#amp .hd{margin-bottom:8px}#amp h2{font-size:24px}#amp .n{font-size:46px}#amp .d{font-size:16px}#amp .x{font-size:15px}#amp .gx svg{height:max(200px,calc(100vh - 310px))}#amp .jn button{font-size:14px}
 #amp .rl{font-size:15px}#amp .rr{margin-right:104px}#ax{font-size:20px;width:40px;height:40px;color:var(--ink);margin-left:14px}#ax:hover{color:var(--ac)}.am{display:flex;align-items:center}
+#me{display:flex;align-items:center;gap:14px;font-size:14px;color:#a3a3a3;margin-bottom:6px;min-height:32px}#ml{border:1px solid #444;border-radius:6px;padding:4px 10px;font-size:13px;color:var(--ink)}#ml:disabled{opacity:.4;cursor:default}
+#amp.md .gx svg:not(.sv){height:max(200px,calc(100vh - 350px))}#amp .gx{user-select:none;-webkit-user-select:none}#amp .gx .sv{position:absolute;inset:0 auto auto 0;width:100%;height:auto;border:0;pointer-events:none;overflow:visible}.sv path{fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round}.sv circle{fill:#fff}
+.sl{position:absolute;z-index:3;background:rgba(28,28,28,.94);border:1px dashed #777;border-radius:8px;padding:6px 10px;font-size:15px;line-height:1.35;white-space:nowrap;cursor:default}.sl.ps{border:1px solid #4a4a4a;padding-right:30px}.sl b{display:block}.sl b span{font-weight:400}.sl small{display:block;font-size:12px;color:#b5b5b5}.sl button{margin-top:4px;background:#0d4757;color:#fff;border-radius:6px;padding:3px 10px;font-size:13px}.sl button:disabled{background:#333;color:#bbb}.sl.ps button{position:absolute;top:0;right:0;margin:0;background:none;color:#b5b5b5;padding:6px 9px}.sl.ps button:hover{color:#fff}
 #tip{z-index:60}@media(max-width:600px){#amp{padding:16px}#amp h2{font-size:19px;flex:1}#amp .hd{gap:4px}.am{display:contents}#ax{margin:0}#aw{order:3;width:100%}#aw button{flex:1;padding:8px 2px}#amp .n{font-size:34px}#amp .d{font-size:14px}#amp .rr{margin-right:88px}#amp .rl{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
@@ -107,7 +110,7 @@ main .l{font-family:var(--sans);letter-spacing:0}.bs{display:flex;align-items:ce
 <section id="fs"><div class="hd"><h2>Boletim Focus · projeções de mercado</h2></div><div id="fc"></div><div class="ft"><span><span class="up">Verde</span>: melhora</span><span><span class="dn">Vermelho</span>: piora</span><span>Cinza: estável</span><span>Gráficos, variações e cores: últimas 4 semanas.</span><span id="ft"></span></div></section>
 </main>
 <footer class="rod"><p class="as">Renan Kaufmann Schneider, <span class="cfp">CFP®</span></p>Fontes: Banco Central do Brasil, B3, Tesouro Nacional, Federal Reserve de St. Louis (FRED), CME Group, Banco Central Europeu e Eurostat. Material informativo, que não constitui recomendação de compra ou venda de investimentos. Os dados podem ter atraso e ser revisados pelas fontes.</footer></div>
-<div id="amp" role="dialog" aria-modal="true" aria-labelledby="an" hidden><div class="hd"><h2 id="an"></h2><div class="am"><div class="jn" id="aw" role="group" aria-label="Período"></div><button id="ax" aria-label="Fechar">✕</button></div></div><div id="ac"></div><p class="as">Renan Kaufmann Schneider, <span class="cfp">CFP®</span></p></div>
+<div id="amp" role="dialog" aria-modal="true" aria-labelledby="an" hidden><div class="hd"><h2 id="an"></h2><div class="am"><div class="jn" id="aw" role="group" aria-label="Período"></div><button id="ax" aria-label="Fechar">✕</button></div></div><div id="me" hidden><span id="mt" role="status"></span><button id="ml">Limpar estudos</button></div><div id="ac"></div><p class="as">Renan Kaufmann Schneider, <span class="cfp">CFP®</span></p></div>
 <div id="tip" role="status"></div>
 <script>
 const $=i=>document.getElementById(i),Y=new Date().getFullYear();
@@ -276,12 +279,40 @@ function load(keep){const n=++run,list=R[reg],[A,B]=per,w=(A-B)/12,nj=JAN.find(x
  }catch(e){const veio=await memo('json',()=>get('dados.json')).catch(()=>0);if(n==run)for(const el of[k,c])el.innerHTML=`<div class="n">Falhou</div><div class="d">${!/^(SELIC|IPCA|USD.BRL|HICP|DESEMPREGO)/.test(name)?(veio?'A fonte não respondeu na última busca':'Rode o robô para gerar dados.json'):esc(e.message)}</div>`}})).then(()=>{if(n!=run)return;const a=$('av');a.hidden=!atr.length;a.textContent=atr.length>1?`● ${atr.length} dados atrasados`:'● 1 dado atrasado';a.dataset.n='Sem número novo há vários dias';a.dataset.e=atr.join('; ')+'.'+(LOCAL?' Rode o robô ou confira a fonte.':'')})}
 // ---- gráfico ampliado: copia o conteúdo do quadro e acompanha as mudanças de período
 let amp=-1,volta0=null;
-const pinta=()=>{const c=$('ch').children[amp];limpa($('ac'));$('an').textContent=nm(R[reg][amp][0]);$('ac').innerHTML=c.querySelector('.cp').innerHTML};
+const pinta=()=>{const c=$('ch').children[amp];limpa($('ac'));$('an').textContent=nm(R[reg][amp][0]);$('ac').innerHTML=c.querySelector('.cp').innerHTML;estudos()};
 const amplia=i=>{volta0=document.activeElement;some();amp=i;$('amp').hidden=false;$('app').inert=true;document.body.style.overflow='hidden';pinta();$('ax').focus({focusVisible:false})};
-const fecha=()=>{if(amp<0)return;some();amp=-1;$('amp').hidden=true;$('app').inert=false;document.body.style.overflow='';volta0?.focus?.({preventScroll:true,focusVisible:false})};
+const fecha=()=>{if(amp<0)return;some();amp=-1;arr=null;$('amp').hidden=true;$('app').inert=false;document.body.style.overflow='';volta0?.focus?.({preventScroll:true,focusVisible:false})};
 $('ch').onclick=e=>{const b=e.target.closest('[data-x]'),g=e.target.closest('.gx');if(b)amplia(+b.dataset.x);else if(g&&e.pointerType=='mouse')amplia([...$('ch').children].indexOf(g.closest('.c')))};
 $('ax').onclick=fecha;document.addEventListener('keydown',e=>{if(e.key=='Escape')fecha()});
 $('aw').onclick=e=>{const b=e.target.closest('button');if(b)muda(b.dataset.j*12,0)};
+// ---- estudos: setas de medição no gráfico ampliado. EST guarda, por dado, [data inicial, data final, presa]
+const MEDE=['IBOV','S&P 500','NASDAQ','DI 5 ANOS','NTN-B PRINCIPAL'],MAXS=5,EST={};let arr=null;
+const alvo=()=>amp<0?null:R[reg][amp],gAmp=()=>$('ac').querySelector('.gx');
+function estudos(){const r=alvo(),g=gAmp(),ok=!!r&&MEDE.includes(r[0]);$('me').hidden=!ok;$('amp').classList.toggle('md',ok);if(!ok||!g){$('mt').textContent='';return}
+ const l=EST[r[0]]||=[],o=G[g.dataset.g],W=g.clientWidth,H=g.querySelector('svg').clientHeight,ps=l.filter(x=>x[2]).length;
+ g.querySelectorAll('.sv,.sl').forEach(x=>x.remove());let fora=0;const sg2=[],cx=[];
+ const perto=d=>{const t=Date.parse(d);if(t<o.d[0][0]-3*864e5||t>o.d.at(-1)[0]+3*864e5)return-1;let m=0;o.d.forEach((p,i)=>{if(Math.abs(p[0]-t)<Math.abs(o.d[m][0]-t))m=i});return m};
+ const its=l.map((x,k)=>{const i=perto(x[0]),j=perto(x[1]);if(i<0||j<0||i==j){fora++;return}const q=n=>[o.X(o.d[n][0])/1000*W,o.Yv(o.d[n][1])/100*H];return{k,p:x[2],i,j,a:q(i),b:q(j)}}).filter(Boolean).sort((a,b)=>b.p-a.p);
+ g.insertAdjacentHTML('beforeend',`<svg class="sv" viewBox="0 0 ${W} ${H}">${its.map(({p,a,b})=>{const n=Math.atan2(b[1]-a[1],b[0]-a[0]),f=z=>`${b[0]-11*Math.cos(n+z)},${b[1]-11*Math.sin(n+z)}`;
+  return`<path d="M${a}L${b}"${p?'':' stroke-dasharray="5 4"'}/><path d="M${f(.42)}L${b}L${f(-.42)}"/><circle cx="${a[0]}" cy="${a[1]}" r="3"/>`}).join('')}</svg>`);
+ for(const s of its){const va=o.d[s.i][1],vb=o.d[s.j][1],df=vb-va,pc=sg((vb/va-1)*100)+'%',tx=r[1]=='p',vl=tx?sg(df)+' p.p.':sg(df,r[1]=='i'?2:0)+' pts',da=iso(new Date(o.d[s.i][0])),db=iso(new Date(o.d[s.j][0]));
+  const e=document.createElement('div');e.className='sl'+(s.p?' ps':'');
+  e.innerHTML=`<b class="${cls(df,r[2])}">${tx?vl:pc} <span>(${tx?pc:vl})</span></b><small>${br(da)} a ${br(db)}</small>${o.leg&&o.leg(da)!=o.leg(db)?'<small>O título mudou no período</small>':''}${s.p?`<button data-tira="${s.k}" aria-label="Remover esta seta" title="Remover">✕</button>`:''}`;
+  g.append(e);const w=e.offsetWidth,h=e.offsetHeight;let bom=null;
+  // procura um lugar perto da seta que não cubra outra etiqueta nem as setas
+  for(const t of[.5,.3,.7,1,0])for(const dy of[-h-14,14,-2*h-20,h+20]){const x=Math.max(0,Math.min(W-w,s.a[0]+(s.b[0]-s.a[0])*t-w/2)),y=Math.max(0,Math.min(H-h,s.a[1]+(s.b[1]-s.a[1])*t+dy));let c=0;
+   for(const q of cx)c+=Math.max(0,Math.min(x+w,q[0]+q[2])-Math.max(x,q[0])+6)*Math.max(0,Math.min(y+h,q[1]+q[3])-Math.max(y,q[1])+6);
+   for(const z of its)for(let u=0;u<=1;u+=.05){const X=z.a[0]+(z.b[0]-z.a[0])*u,Y=z.a[1]+(z.b[1]-z.a[1])*u;if(X>x-4&&X<x+w+4&&Y>y-4&&Y<y+h+4)c+=60}
+   if(!bom||c<bom[0]-1)bom=[c,x,y]}
+  e.style.left=bom[1]+'px';e.style.top=bom[2]+'px';cx.push([bom[1],bom[2],w,h])}
+ $('mt').textContent=!l.length?'Clique no gráfico e arraste para medir a variação entre duas datas.':(ps<MAXS?`${ps} de ${MAXS} setas.`:`${ps} de ${MAXS} setas. Para criar outra, remova uma no ✕ ou limpe os estudos.`)+(fora?` ${fora} fora deste período.`:'');$('ml').disabled=!l.length}
+$('ac').onpointerdown=e=>{const g=e.target.closest('.gx'),r=alvo();if(!g||e.button||!e.isPrimary||!MEDE.includes(r[0])||(EST[r[0]]||[]).filter(x=>x[2]).length>=MAXS)return;arr={x:e.clientX,i:idxEm(g,e.clientX),id:e.pointerId,on:false}};
+document.addEventListener('pointermove',e=>{const g=gAmp();if(!arr||e.pointerId!=arr.id||!g)return;if(!arr.on&&Math.abs(e.clientX-arr.x)<6)return;if(!arr.on){arr.on=true;try{g.setPointerCapture(e.pointerId)}catch(x){}}
+ const o=G[g.dataset.g],j=idxEm(g,e.clientX),[a,b]=[arr.i,j].sort((x,y)=>x-y),l=EST[alvo()[0]],k=l.findIndex(x=>!x[2]);if(k>=0)l.splice(k,1);if(a!=b)l.push([iso(new Date(o.d[a][0])),iso(new Date(o.d[b][0])),0]);estudos()});
+for(const t of['pointerup','pointercancel'])document.addEventListener(t,e=>{if(!arr||e.pointerId!=arr.id)return;const l=EST[alvo()?.[0]],k=l?l.findIndex(x=>!x[2]):-1;arr=null;if(k<0)return;if(t=='pointerup')l[k][2]=1;else l.splice(k,1);estudos()});
+// no toque, o navegador às vezes engole o clique logo depois de um arraste; por isso vale o soltar do dedo
+$('ac').onclick=$('ac').onpointerup=e=>{const b=e.target.closest('.sl button');if(!b||b.disabled||arr?.on||(e.type=='click')==(e.pointerType=='touch'))return;const l=EST[alvo()[0]];l.splice(b.dataset.tira,1);estudos()};
+$('ml').onclick=()=>{EST[alvo()[0]]=[];estudos()};addEventListener('resize',()=>{if(amp>=0)estudos()});
 // [indicador no Olinda, rótulo, legenda, sinal, sufixo, casas]
 const F=[['IPCA','IPCA','% a.a.',-1,'%',2],['IGP-M','IGP-M','% a.a.',-1,'%',2],['Selic','SELIC','% a.a. · fim do período',-1,'%',2],['PIB Total','PIB','var. real · % a.a.',1,'%',2],['Câmbio','CÂMBIO','USD/BRL · fim do período',-1,'',2],['Conta corrente','CONTA CORRENTE','US$ bilhões',1,'',1],['Dívida líquida do setor público','DÍVIDA LÍQ.','setor público · % PIB',-1,'%',1]];
 const FEXP=["Inflação que o mercado espera para cada ano.", "Inflação esperada pelo índice usado em muitos contratos de aluguel.", "Taxa básica de juros que o mercado espera para o fim de cada ano.", "Crescimento da economia que o mercado espera para cada ano.", "Preço do dólar que o mercado espera para o fim de cada ano.", "Saldo das trocas do Brasil com o exterior. Negativo significa que sai mais dinheiro do que entra.", "Dívida do governo, descontado o que ele tem a receber, comparada ao tamanho da economia."];
@@ -313,8 +344,8 @@ function explica(a){some();tip.replaceChildren(el('b',a.dataset.n),a.dataset.e);
 function le(g,i){const o=G[g.dataset.g];i=Math.max(0,Math.min(o.d.length-1,i));g.i=i;if(ativo!=g){some();ativo=g;g.classList.add('on')}
  const[t,v]=o.d[i],x=o.X(t)/10,y=o.Yv(v);g.querySelector('u').style.left=x+'%';const s=g.querySelector('s'),r=g.getBoundingClientRect();s.style.left=x+'%';s.style.top=g.querySelector('svg').clientHeight*y/100+'px';
  tip.replaceChildren(el('b',o.fmt(v),o.refs.length?o.cor:''),...o.refs.map(q=>el('span',`${q.n} ${num(q.v[i])}%`,q.c)),el('span',quando(t,o.mes)),...(o.leg?[el('span',o.leg(iso(new Date(t))))]:[]));poe(r.left+r.width*x/100,r.top,r.bottom)}
-const doX=(g,cx)=>{const o=G[g.dataset.g],r=g.getBoundingClientRect(),q=(cx-r.left)/r.width*1000;let m=0;o.d.forEach((p,i)=>{if(Math.abs(o.X(p[0])-q)<Math.abs(o.X(o.d[m][0])-q))m=i});le(g,m)};
-const acao=e=>{const g=e.target.closest?.('.gx'),a=e.target.closest?.('[data-e]');g?doX(g,e.clientX):a?explica(a):some()};
+const idxEm=(g,cx)=>{const o=G[g.dataset.g],r=g.getBoundingClientRect(),q=(cx-r.left)/r.width*1000;let m=0;o.d.forEach((p,i)=>{if(Math.abs(o.X(p[0])-q)<Math.abs(o.X(o.d[m][0])-q))m=i});return m},doX=(g,cx)=>le(g,idxEm(g,cx));
+const acao=e=>{if(arr?.on||e.target.closest?.('.sl'))return some();const g=e.target.closest?.('.gx'),a=e.target.closest?.('[data-e]');g?doX(g,e.clientX):a?explica(a):some()};
 document.addEventListener('pointermove',e=>{if(e.pointerType=='mouse'||e.target.closest?.('.gx'))acao(e)});document.addEventListener('pointerdown',acao);
 document.addEventListener('focusin',e=>{if(!e.target.matches(':focus-visible'))return;const g=e.target.closest('.gx');g?le(g,1e9):e.target.dataset.e&&explica(e.target)});
 document.addEventListener('focusout',e=>e.relatedTarget?.matches(':focus-visible')!==false&&e.target.matches(':focus-visible')&&some());document.addEventListener('scroll',some,true);document.documentElement.addEventListener('pointerleave',e=>e.pointerType=='mouse'&&some());
@@ -325,12 +356,12 @@ $('abas').onclick=e=>{const b=e.target.closest('button');if(!b)return;reg=b.data
 $('tel').onclick=()=>{const f=document.body.classList.toggle('fone');$('tel').textContent=f?'Computador':'Celular';$('tel').setAttribute('aria-pressed',f);some();scrollTo(0,0);$('app').scrollTop=0};
 const hora=()=>$('hr').textContent='Consultado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
 const sync=()=>{cache={};load(true);focus();hora()};
-const recarrega=()=>{try{sessionStorage.setItem('volta',JSON.stringify([reg,per,scrollY,document.body.classList.contains('fone'),$('app').scrollTop,SEL]))}catch(e){}location.reload()};
+const recarrega=()=>{try{sessionStorage.setItem('volta',JSON.stringify([reg,per,scrollY,document.body.classList.contains('fone'),$('app').scrollTop,SEL,EST]))}catch(e){}location.reload()};
 const aberta=Date.now(),auto=()=>LOCAL&&Date.now()-aberta>18e5&&!$('fwt')?.value&&!ativo&&amp<0?recarrega():sync();
 setInterval(auto,3e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)auto()});
 $('win').onclick=e=>{const b=e.target.closest('button');if(b)muda(b.dataset.j*12,0)};$('rf').onclick=()=>LOCAL?recarrega():sync();
 let volta=null;try{volta=JSON.parse(sessionStorage.getItem('volta'));sessionStorage.removeItem('volta')}catch(e){}
-if(volta&&R[volta[0]]){reg=volta[0];for(const r in SEL)if(volta[5]?.[r]?.length)SEL[r]=volta[5][r];if(Array.isArray(volta[1])){per=volta[1];marcaJan()}if(volta[3])$('tel').click()}
+if(volta&&R[volta[0]]){Object.assign(EST,volta[6]);reg=volta[0];for(const r in SEL)if(volta[5]?.[r]?.length)SEL[r]=volta[5][r];if(Array.isArray(volta[1])){per=volta[1];marcaJan()}if(volta[3])$('tel').click()}
 abas();market();load();focus();hora();
 if(volta)setTimeout(()=>{scrollTo(0,volta[2]);$('app').scrollTop=volta[4]},400);
 </script></body></html>
