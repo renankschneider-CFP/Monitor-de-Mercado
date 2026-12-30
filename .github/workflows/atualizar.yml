@@ -1,0 +1,70 @@
+# Busca os dados, guarda em site/dados.json e publica o painel no GitHub Pages.
+name: Atualizar painel
+on:
+  schedule:
+    # a cada 30 minutos em dias úteis, das 8h07 às 21h37 de Brasília (os horários do GitHub são em UTC)
+    - cron: '7,37 11-23 * * 1-5'
+    - cron: '7,37 0 * * 2-6'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/atualizar.yml']
+permissions:
+  contents: read
+concurrency:
+  group: atualizar
+  cancel-in-progress: false
+jobs:
+  dados:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    outputs:
+      pages: ${{ steps.site.outputs.pages }}
+    env:
+      TZ: America/Sao_Paulo
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Buscar os dados
+        # Se uma fonte falhar, o robô mantém os últimos dados bons e o painel continua no ar.
+        run: |
+          node site/robo.js site 600 | tee -a "$GITHUB_STEP_SUMMARY" || true
+          if [ "${PIPESTATUS[0]}" != 0 ]; then echo '::warning::Uma ou mais fontes falharam. Veja o resumo.'; fi
+          node -e 'const d = JSON.parse(require("fs").readFileSync("site/dados.json", "utf8")); if (!d.ibov || !d.di5) process.exit(1)'
+      - name: Guardar os dados
+        run: |
+          git add site/dados.json
+          if git diff --cached --quiet; then echo 'Sem dados novos.'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm "Atualiza dados de $(date '+%d/%m/%Y %H:%M')"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+      - name: Preparar a página
+        run: mkdir publicar && cp site/index.html site/dados.json publicar/
+      - id: site
+        name: Ver se o GitHub Pages está ligado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "pages=$(gh api "repos/$GITHUB_REPOSITORY" --jq .has_pages)" >> "$GITHUB_OUTPUT"
+      - if: steps.site.outputs.pages == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: publicar
+  publicar:
+    needs: dados
+    if: needs.dados.outputs.pages == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

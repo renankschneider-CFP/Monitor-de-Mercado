@@ -1,0 +1,333 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Renan Kaufmann Schneider, CFP® | Painel de mercado</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{color-scheme:dark;--bg:#000;--pn:#121212;--cd:#171717;--ln:#282828;--ink:#fff;--mu:#a0a0a0;--up:#6ee7a0;--dn:#f0565c;--ac:#56cdf0;--sans:Geist,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);font-variant-numeric:tabular-nums;overflow-x:clip}
+button{font:inherit;color:var(--mu);background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:6px}
+h1,h2,p{margin:0}
+/* painel */
+#app{container-type:inline-size;max-width:1440px;margin:0 auto;background:var(--bg)}
+.top{display:flex;align-items:center;gap:12px 32px;padding:16px 20px;flex-wrap:wrap}
+.me{font-weight:600;font-size:17px;line-height:1.25}.me small{display:block;font-weight:400;color:var(--mu);font-size:13px}
+nav{display:flex;border-bottom:1px solid var(--ln);margin-right:auto}
+nav button{padding:10px 18px;min-height:44px;border-bottom:2px solid transparent;margin-bottom:-1px}
+nav button:hover{color:var(--ink)}nav button[aria-selected=true]{color:var(--ac);border-color:var(--ac);font-weight:500}
+.st{color:var(--mu);font-size:13px}.st button{font-size:19px;line-height:1;padding:8px;min-width:36px;color:var(--ink)}
+main{padding:0 12px 24px;display:grid;gap:14px}
+section{background:var(--pn);border:1px solid #1c1c1c;border-radius:16px;padding:24px 22px}
+h2{font-size:18px;font-weight:600}.hd{display:flex;justify-content:space-between;align-items:center;gap:10px 20px;flex-wrap:wrap;margin-bottom:16px}
+.hd label{display:flex;align-items:center;gap:12px;color:var(--mu);font-size:13px}.hd output{color:var(--ink);font-weight:600;min-width:46px;text-align:right}
+input[type=range]{accent-color:var(--ac);width:170px;height:28px}
+.k{display:grid;gap:10px;grid-template-columns:repeat(6,minmax(0,1fr))}.h{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.c{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:16px 18px;transition:border-color .15s}
+.k .c{cursor:help}.c:hover{border-color:color-mix(in srgb,var(--ac) 55%,var(--ln))}
+.l{display:flex;justify-content:space-between;align-items:center;gap:6px;font:13px/1.3 var(--mono);letter-spacing:.03em;color:var(--mu)}
+.i{flex:none;width:18px;height:18px;border:1px solid #555;border-radius:50%;font:italic 600 12px/16px Georgia,serif;text-align:center;color:var(--mu);padding:0;cursor:help;position:relative}
+button.i::after{content:"";position:absolute;inset:-13px}
+.c:hover .i,.i:hover{color:var(--ac);border-color:var(--ac)}
+.n{font-size:28px;font-weight:700;line-height:1.35;letter-spacing:-.02em;white-space:nowrap}.n.fx{font-size:20px;line-height:38px}
+.d{font-size:13px;color:var(--mu)}.d.up,.up{color:var(--up)}.d.dn,.dn{color:var(--dn)}.dt{font-size:13px;color:#8a8a8a}
+.row{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.gx{position:relative;margin-top:14px;touch-action:pan-y;cursor:crosshair}.gx.rr{margin-right:84px}
+.gx svg{display:block;width:100%;height:190px;border-bottom:1px solid var(--ln);overflow:visible}
+.gx .rl{position:absolute;left:calc(100% + 8px);font-size:13px;line-height:1;transform:translateY(-50%);white-space:nowrap}
+.gx u{position:absolute;top:0;bottom:0;width:1px;background:#8a8a8a;display:none;pointer-events:none}
+.gx s{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--co,var(--ac));box-shadow:0 0 0 2px var(--cd);display:none;pointer-events:none}
+.gx.on u,.gx.on s{display:block}
+.x{display:flex;justify-content:space-between;font-size:13px;color:#8a8a8a;margin-top:8px}.x.rr{margin-right:84px}
+.sc{overflow-x:auto;border:1px solid var(--ln);border-radius:12px}
+table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{padding:11px 16px;border-bottom:1px solid var(--ln);text-align:right;font-weight:400}
+tr:last-child td{border-bottom:0}th{color:var(--mu);font-size:13px}td:first-child,th:first-child{text-align:left}
+td small{display:block;color:var(--mu);font-size:13px}td .nm{display:inline-flex;gap:8px;align-items:center;font-weight:600}
+.v{display:flex;justify-content:flex-end;align-items:center;gap:12px}.v b{font-size:17px;min-width:62px}.v .d{min-width:46px}
+.sp{width:84px;margin:0}.sp svg{height:30px;border:0}.sp s{width:8px;height:8px;margin:-4px}
+.fw td:not(:first-child){cursor:help}.fw td:not(:first-child):hover{outline:1px solid var(--ac);outline-offset:-1px}
+.mx{background:color-mix(in srgb,var(--ac) 42%,var(--cd));font-weight:700}.cm{background:color-mix(in srgb,var(--ac) 13%,var(--cd))}
+.ft{margin-top:12px;color:var(--mu);font-size:13px;display:flex;flex-wrap:wrap;gap:4px 18px}
+.sq{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px}
+.tv{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.cel{display:none}[hidden]{display:none!important}
+#tip{position:fixed;z-index:20;max-width:290px;background:#2b2b2b;color:#fff;border:1px solid #4a4a4a;border-radius:10px;padding:10px 13px;font-size:14px;line-height:1.42;pointer-events:none;box-shadow:0 8px 30px #000a;opacity:0;visibility:hidden}
+#tip.on{opacity:1;visibility:visible}#tip b{display:block;font-size:16px}#tip span{display:block;color:#cfcfcf;font-size:13px}#tip em{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle}
+@container(max-width:1100px){.k{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container(max-width:900px){.h{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(max-width:560px){
+ .top{padding:14px 16px;gap:4px}.me{margin-right:auto;font-size:16px}nav{order:3;width:100%;margin:4px 0 0}nav button{flex:1 1 auto;padding:10px 4px;white-space:nowrap}
+ main{padding:0 8px 20px;gap:10px}section{padding:18px 12px}.k{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.h,.tv{grid-template-columns:minmax(0,1fr)}
+ .k .c{padding:13px}.n{font-size:23px}.n.fx{font-size:16px;line-height:31px;letter-spacing:-.03em}.gx svg{height:160px}.sp svg{height:34px}
+ .hd label{width:100%}input[type=range]{flex:1}.pc{display:none}.cel{display:grid;gap:8px}
+}
+.fo,.re{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:14px}
+.fo p,.re p{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600}.fo p small{color:var(--mu);font-weight:400;font-size:13px;margin-right:auto}
+.fo div.y{display:grid;grid-template-columns:44px minmax(0,1fr) 68px 58px;align-items:center;gap:10px;margin-top:8px}.y .sp{width:auto}.y>span:first-child{color:var(--mu);font-size:13px}.y b,.y .d{text-align:right;white-space:nowrap}
+.re div{display:grid;grid-template-columns:104px minmax(0,1fr) 48px;align-items:center;gap:10px;font-size:14px;margin-top:6px}.re div i{height:9px;border-radius:0 4px 4px 0;background:#5a5a5a}.re div.a i{background:var(--ac)}.re div span:last-child{text-align:right}
+.k{grid-template-columns:repeat(var(--n,6),minmax(0,1fr))}.k .c[data-s]{cursor:pointer}.lig{border-color:var(--ac)}.semv .c:not(.vn) .row .n{display:none}.semv .c:not(.vn) .row{margin-top:6px}.ft:empty{display:none}
+@container(max-width:1100px){.k{grid-template-columns:repeat(3,minmax(0,1fr))}}@container(max-width:560px){.k{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(max-width:640px){.n.fx{font-size:18px}}
+.per{color:var(--mu);font-size:13px;margin-left:12px;font-weight:400}.ctl{display:flex;align-items:center;gap:22px}
+.jn{display:flex;gap:2px}.jn button{padding:4px 8px;font-size:13px;line-height:20px;border-radius:6px;white-space:nowrap}.jn button:hover{color:var(--ink)}.jn button[aria-pressed=true]{background:color-mix(in srgb,var(--ac) 16%,var(--cd));color:var(--ac)}
+@container(max-width:560px){.ctl{width:100%;flex-wrap:wrap;gap:6px}.jn{width:100%;order:-1;margin:0 -8px}.jn button{flex:1;padding:8px 2px}.br{width:auto!important;flex:1;margin:0 7px}}
+.mk{position:absolute;top:0;bottom:0;border-left:1px dashed #8a8a8a;pointer-events:none}.mk b{position:absolute;top:-4px;left:4px;font-size:13px;font-weight:400;color:#cfcfcf}
+.br{--th:18px;position:relative;width:200px;height:28px;touch-action:pan-y}.br::before{content:"";position:absolute;left:0;right:0;top:13px;height:2px;background:#333}
+@media(pointer:coarse){.br{--th:28px}}
+#bx{position:absolute;top:0;height:28px;cursor:grab;touch-action:pan-y;z-index:1}#bx:active{cursor:grabbing}#bx::before{content:"";position:absolute;left:0;right:0;top:13px;height:2px;background:var(--ac)}
+.br input{position:absolute;left:calc(var(--th)/-2);width:calc(100% + var(--th));top:0;height:28px;margin:0;background:none;-webkit-appearance:none;appearance:none;pointer-events:none}
+.br input::-webkit-slider-runnable-track{background:none;height:28px}.br input::-moz-range-track{background:none}
+.br input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;box-sizing:border-box;pointer-events:auto;width:var(--th);height:28px;border:0;border-radius:50%;background:radial-gradient(circle,#fff 0 4.5px,var(--ac) 5px 6.5px,transparent 7px);cursor:ew-resize}
+.br input::-moz-range-thumb{-webkit-appearance:none;appearance:none;box-sizing:border-box;pointer-events:auto;width:var(--th);height:28px;border:0;border-radius:50%;background:radial-gradient(circle,#fff 0 4.5px,var(--ac) 5px 6.5px,transparent 7px);cursor:ew-resize}
+/* versão para celular vista no computador */
+#tel{border:1px solid var(--ln);border-radius:8px;font-size:14px;padding:8px 14px;color:var(--ink)}#tel:hover{border-color:var(--ac)}
+.st{display:flex;align-items:center;gap:8px}.st #tel{margin-left:6px}
+a,summary{color:var(--ac)}summary{cursor:pointer;padding:8px 0}details{margin-top:8px;color:var(--mu)}
+textarea{display:block;width:100%;max-width:700px;background:#0d0d0d;color:#fff;border:1px solid var(--ln);border-radius:8px;padding:10px;margin:10px 0;font:16px var(--sans)}
+#fwb{border:1px solid var(--ac);color:var(--ac);border-radius:8px;padding:8px 16px}.av{margin-bottom:12px}
+.fone{background:#0b0b0b}.fone #app{width:390px;height:min(780px,calc(100vh - 48px));margin:24px auto;overflow-y:auto;border-radius:38px;border:9px solid #2b2b2b;outline:1px solid #555;scrollbar-width:thin;scrollbar-color:#444 transparent}
+.fone .top{position:sticky;top:0;background:#000;z-index:5}
+@media(max-width:600px){#tel{display:none}}
+main .l{font-family:var(--sans);letter-spacing:0}.bs{display:flex;align-items:center;gap:10px}.ex{padding:0;width:18px;height:18px;display:grid;place-items:center;position:relative}.ex::after{content:"";position:absolute;inset:-8px -4px -8px -10px}.ex:hover{color:var(--ac)}.h button.i::after{inset:-10px -10px -10px -4px}
+.me{font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:1.15}.me small{font-size:14px;letter-spacing:0;margin-top:4px}.cfp{font-weight:500}.top{padding:20px 20px 18px}.as{font-size:17px;font-weight:600;color:var(--ink);letter-spacing:-.01em}.rod .as{margin-bottom:6px}#amp .as{margin-top:18px;font-size:19px;text-align:right}
+@container(max-width:560px){.me{font-size:23px}.top{padding:14px 16px}}
+/* azul-petróleo nos detalhes */
+.me{border-left:5px solid #17718a;padding-left:14px}.jn button[aria-pressed=true]{background:#0d4757;color:#fff}nav button[aria-selected=true]{background:#0d4757;color:#fff;border-color:#0d4757;border-radius:8px 8px 0 0}.lig{border-color:#1f8199}
+#av{color:#b9a5a5;font-size:12px;cursor:help;white-space:nowrap}
+.rod{padding:4px 34px 28px;color:#8a8a8a;font-size:12px;line-height:1.6;max-width:1100px}@container(max-width:560px){.rod{padding:4px 22px 24px}}
+#amp{position:fixed;inset:0;z-index:40;background:#000;padding:28px 40px;overflow:auto}#amp .hd{margin-bottom:8px}#amp h2{font-size:24px}#amp .n{font-size:46px}#amp .d{font-size:16px}#amp .x{font-size:15px}#amp .gx svg{height:max(200px,calc(100vh - 310px))}#amp .jn button{font-size:14px}
+#amp .rl{font-size:15px}#amp .rr{margin-right:104px}#ax{font-size:20px;width:40px;height:40px;color:var(--ink);margin-left:14px}#ax:hover{color:var(--ac)}.am{display:flex;align-items:center}
+#tip{z-index:60}@media(max-width:600px){#amp{padding:16px}#amp h2{font-size:19px;flex:1}#amp .hd{gap:4px}.am{display:contents}#ax{margin:0}#aw{order:3;width:100%}#aw button{flex:1;padding:8px 2px}#amp .n{font-size:34px}#amp .d{font-size:14px}#amp .rr{margin-right:88px}#amp .rl{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="app">
+<header class="top"><div class="me">Renan Kaufmann Schneider, <span class="cfp">CFP®</span><small>Painel de mercado</small></div><nav id="abas" role="tablist"></nav><div class="st"><span id="av" tabindex="0" hidden></span><span id="hr"></span><button id="rf" aria-label="Atualizar" title="Atualizar">↻</button><button id="tel" aria-pressed="false">Celular</button></div></header>
+<main>
+<section><div class="hd"><h2 id="t1">Indicadores</h2><span class="d" id="dica" hidden>Clique em um quadro para mostrar ou esconder o gráfico dele</span></div><div class="k" id="kp"></div><div class="ft" id="r1"></div></section>
+<section><div class="hd"><h2>Históricos<span class="per" id="bt"></span></h2><div class="ctl"><div class="br" id="br" title="Arraste para mudar o período"><div id="bx"></div><input type="range" id="b0" min="0" max="1000" aria-label="Início do período"><input type="range" id="b1" min="0" max="1000" aria-label="Fim do período"></div><div class="jn" id="win" role="group" aria-label="Período"></div></div></div><div class="h" id="ch"></div><div class="ft" id="r2"></div></section>
+<section id="fs1" hidden></section>
+<section id="fs"><div class="hd"><h2>Boletim Focus · projeções de mercado</h2></div><div id="fc"></div><div class="ft"><span><span class="up">Verde</span>: melhora</span><span><span class="dn">Vermelho</span>: piora</span><span>Cinza: estável</span><span>Gráficos, variações e cores: últimas 4 semanas.</span><span id="ft"></span></div></section>
+</main>
+<footer class="rod"><p class="as">Renan Kaufmann Schneider, <span class="cfp">CFP®</span></p>Fontes: Banco Central do Brasil, B3, Tesouro Nacional, Federal Reserve de St. Louis (FRED), CME Group, Banco Central Europeu e Eurostat. Material informativo, que não constitui recomendação de compra ou venda de investimentos. Os dados podem ter atraso e ser revisados pelas fontes.</footer></div>
+<div id="amp" role="dialog" aria-modal="true" aria-labelledby="an" hidden><div class="hd"><h2 id="an"></h2><div class="am"><div class="jn" id="aw" role="group" aria-label="Período"></div><button id="ax" aria-label="Fechar">✕</button></div></div><div id="ac"></div><p class="as">Renan Kaufmann Schneider, <span class="cfp">CFP®</span></p></div>
+<div id="tip" role="status"></div>
+<script>
+const $=i=>document.getElementById(i),Y=new Date().getFullYear();
+const num=(v,c=2)=>v.toLocaleString('pt-BR',{minimumFractionDigits:c,maximumFractionDigits:c}).replace('-','−');
+const iso=d=>d.toISOString().slice(0,10),dia0=(d=new Date())=>iso(new Date(d-d.getTimezoneOffset()*6e4)),br=d=>d.split('-').reverse().join('/');
+const get=async u=>{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()};
+let cache={};const memo=(k,f)=>cache[k]??=f().catch(e=>{delete cache[k];throw e});
+// o Banco Central limita as séries diárias a 10 anos por consulta: pede em blocos de 9
+const sgs=(id,anos=20)=>memo('s'+id,async()=>{const pede=[],hoje=new Date();let a=new Date();a.setFullYear(a.getFullYear()-anos);
+ while(a<=hoje){const b=new Date(a);b.setFullYear(b.getFullYear()+9);const f=b<hoje?b:hoje;pede.push([dia0(a),dia0(f)]);a=new Date(f);a.setDate(a.getDate()+1)}
+ const r=await Promise.all(pede.map(([x,y],k)=>get(`https://api.bcb.gov.br/dados/serie/bcdata.sgs.${id}/dados?formato=json&dataInicial=${br(x)}&dataFinal=${br(y)}`).catch(e=>{if(/404/.test(e.message)&&k<pede.length-1)return[];throw e})));
+ return r.flat().map(o=>[o.data.split('/').reverse().join('-'),+o.valor])});
+const robo=k=>memo('r'+k,async()=>{const d=(await memo('json',()=>get('dados.json')))[k];if(!d?.length)throw Error('sem dados de '+k);return d});
+// Meta de inflação: série 13521 do Banco Central (uma por ano). Se o ano ainda não saiu na série, vale a última (meta contínua).
+// Tolerância para cima, definida pelo CMN: 2 p.p. de 2006 a 2016 e 1,5 p.p. desde 2017. O Banco Central não a publica como série. Se mudar, altere aqui.
+const tol=d=>d<'2017'?2:1.5;
+const metaEm=(ms,d)=>(ms.filter(x=>x[0]<=d).at(-1)||ms[0])[1];
+// Eurostat direto na fonte: a tabela nova (prc_hicp_minr) substituiu a antiga (prc_hicp_manr), que parou em dez/2025
+async function eurostat(q){const j=await get(`https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/${q}&format=JSON&freq=M&sinceTimePeriod=${Y-21}-01`);
+ const d=Object.entries(j.dimension.time.category.index).map(([p,i])=>[p+'-01',j.value[i]]).filter(x=>typeof x[1]=='number').sort((a,b)=>a[0]<b[0]?-1:1);
+ if(!d.length)throw Error('sem dados do Eurostat');return d}
+// [nome, tipo (p = %, r = R$, n = pontos, i = índice com 2 casas, d = 4 casas), sinal (-1: alta em vermelho e queda em verde; 1: o contrário), função]
+const R={Brasil:[['SELIC','p',-1,()=>sgs(432)],['IPCA 12M','p',-1,()=>sgs(13522,21)],['USD/BRL','r',-1,()=>sgs(1)],['IBOV','n',1,()=>robo('ibov')],['DI 5 ANOS','p',-1,()=>robo('di5')],['NTN-B PRINCIPAL','p',-1,()=>robo('ntnbp')]],
+'Estados Unidos':[['FED FUNDS · FAIXA','p',-1,()=>robo('fedt')],['CPI 12M','p',-1,()=>robo('cpi')],['PCE 12M','p',-1,()=>robo('pce')],['PAYROLL','m',-1,()=>robo('payroll')],['DXY','i',-1,()=>robo('dxy')],['TREASURY 10 ANOS','p',-1,()=>robo('t10')],['S&P 500','n',1,()=>robo('sp500')],['NASDAQ','n',1,()=>robo('nasdaq')]],
+Europa:[['BCE DEPÓSITO','p',-1,()=>robo('dfr')],['HICP 12M','p',-1,()=>eurostat('prc_hicp_minr?unit=RCH_A&coicop18=TOTAL&geo=EA')],['DESEMPREGO','p',-1,()=>eurostat('une_rt_m?unit=PC_ACT&s_adj=SA&age=TOTAL&sex=T&geo=EA21')],['EUR/BRL','r',-1,()=>robo('eurbrl')],['EUR/USD','d',-1,()=>robo('eurusd')],['10 ANOS · EURO AAA','p',-1,()=>robo('eu10')]]};
+// Aberta por duplo clique, a página leva os dados dentro dela: só recarregando recebe os números novos do robô.
+const LOCAL=location.protocol=='file:';
+const val=(v,t)=>t=='p'?num(v)+'%':t=='r'?'R$ '+num(v):t=='m'?sg(v,0)+' mil':num(v,t=='i'?2:t=='d'?4:0);
+const sg=(v,c=2)=>(v>0?'+':'')+num(v,c),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+// Explicações curtas que aparecem ao passar o mouse ou tocar
+const EXP={
+"SELIC": "Taxa básica de juros do Brasil, definida pelo Copom, do Banco Central. É referência para a renda fixa e o crédito.",
+"IPCA 12M": "Inflação oficial do país, acumulada em 12 meses. Nos períodos de até 1 ano, as linhas mostram a meta do Banco Central e o limite tolerado (teto).",
+"USD/BRL": "Quantos reais custa um dólar. Quando sobe, o real perdeu valor.",
+"IBOV": "Principal índice de ações da B3. Mostra o desempenho médio das ações mais negociadas do Brasil.",
+"DI 5 ANOS": "Juro que o mercado negociava, em cada data, para os 5 anos seguintes. Em 2016, por exemplo, mostra os juros até 2021. Calculado com contratos futuros da B3.",
+"FED FUNDS · FAIXA": "Taxa básica dos Estados Unidos, definida pelo Fed como uma faixa. Influencia juros e investimentos no mundo todo.",
+"CPI 12M": "Inflação ao consumidor nos Estados Unidos, acumulada em 12 meses.",
+"S&P 500": "Índice com cerca de 500 das maiores empresas abertas dos Estados Unidos.",
+"DXY": "Força do dólar diante de seis moedas fortes, como euro e iene. Quando sobe, o dólar se valorizou. Calculado com o câmbio do Banco Central Europeu.",
+"TREASURY 10 ANOS": "Juro do título de 10 anos do governo americano. É referência mundial para aplicações de longo prazo.",
+"BCE DEPÓSITO": "Juro que o Banco Central Europeu paga aos bancos por recursos deixados de um dia para o outro. É a principal taxa da zona do euro.",
+"HICP 12M": "Inflação ao consumidor na zona do euro, acumulada em 12 meses. A meta do Banco Central Europeu é de 2%.",
+"EUR/BRL": "Quantos reais custa um euro. Quando sobe, o real perdeu valor.",
+"EUR/USD": "Quantos dólares custa um euro. Quando sobe, o euro ganhou valor.",
+"10 ANOS · EURO AAA": "Juro de 10 anos dos países do euro com a nota de crédito mais alta, como a Alemanha.",
+"NTN-B PRINCIPAL": "Título público que paga a inflação mais um juro fixo, mostrado aqui, tudo no vencimento. Em cada data, vale o de vencimento mais longo à venda. Quando a taxa sobe, o preço cai.",
+"NASDAQ": "Índice com as empresas listadas na bolsa Nasdaq, com grande peso de tecnologia.",
+"PCE 12M": "Outra medida da inflação ao consumidor nos Estados Unidos, acumulada em 12 meses. É a que o Fed usa na sua meta de 2%.",
+"PAYROLL": "Vagas de trabalho criadas ou fechadas nos Estados Unidos no mês, sem contar o setor agrícola. Número forte costuma manter os juros altos por mais tempo.",
+"DESEMPREGO": "Parte da força de trabalho da zona do euro que procura emprego e não encontra. Quando sobe, indica economia mais fraca."
+};
+const mensal=n=>/^(IPCA|CPI|PCE|PAYROLL|HICP|DESEMPREGO)/.test(n),degrau=n=>/^(SELIC|FED|BCE)/.test(n);
+const quando=(t,mes)=>mes?new Date(t).toLocaleDateString('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'}):br(iso(new Date(t)));
+const cls=(m,s)=>Math.abs(m)<.005?'':m*s>0?'up':'dn',CIN='#a0a0a0';
+const inf=(n,e)=>`<button class="i" data-n="${n}" data-e="${esc(e)}" aria-label="O que é ${n}">i</button>`;
+// ---- gráfico. d: [[data ISO, valor]]; refs: linhas de referência [{v:[valores],c:cor,n:nome}]; G guarda os dados para a leitura ao passar o mouse
+const G={};
+function graf(id,s,{refs=[],marcas=[],leg,cor,mini,deg,fmt,mes}){if(s.length<2)return'<small class="d">histórico em formação</small>';
+ const d=s.map(p=>[Date.parse(p[0]),p[1]]),all=d.map(p=>p[1]).concat(...refs.map(r=>r.v)),lo=Math.min(...all),h=Math.max(...all)-lo||1,t0=d[0][0],dt=d.at(-1)[0]-t0;
+ const X=p=>(p-t0)/dt*1000,Yv=v=>94-(v-lo)/h*88;
+ const L=v=>v.map((n,i)=>(deg&&i?`${X(d[i][0]).toFixed(1)},${Yv(v[i-1]).toFixed(2)} `:'')+`${X(d[i][0]).toFixed(1)},${Yv(n).toFixed(2)}`).join(' '),p=L(d.map(q=>q[1]));
+ G[id]={d,refs,X,Yv,fmt,cor,mes,leg};
+ return`<div class="gx${mini?' sp':''}${refs.length?' rr':''}" data-g="${id}" tabindex="0" role="img" aria-label="Histórico. Use as setas para ler os valores." style="--co:${cor}"><svg viewBox="0 0 1000 100" preserveAspectRatio="none">${mini?'':`<defs><linearGradient id="f${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${cor}" stop-opacity=".26"/><stop offset="1" style="stop-color:${cor}" stop-opacity=".02"/></linearGradient></defs><polygon points="0,100 ${p} 1000,100" fill="url(#f${id})"/>`}${refs.map(r=>`<polyline points="${L(r.v)}" fill="none" style="stroke:${r.c}" stroke-width="${r.tr?2:1.5}" stroke-linecap="${r.tr?'round':'butt'}" stroke-dasharray="${r.tr||'6 5'}" vector-effect="non-scaling-stroke"/>`).join('')}<polyline points="${p}" fill="none" style="stroke:${cor}" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>${refs.map(r=>`<span class="rl" style="color:${r.c};top:${Yv(r.v.at(-1))}%">${r.n} ${num(r.v.at(-1))}%</span>`).join('')}${marcas.map(([t,n],k)=>`<span class="mk" style="left:${X(Date.parse(t))/10}%"><b${X(Date.parse(t))>880?' style="left:auto;right:4px"':''}>${esc(n)}</b></span>`).join('')}<u></u><s></s></div>`}
+let reg='Brasil',run=0;
+// nomes que aparecem na tela
+const NOME={SELIC:'Selic','IPCA 12M':'IPCA 12 meses','USD/BRL':'Dólar',IBOV:'Ibovespa','DI 5 ANOS':'Juros 5 anos (DI)','NTN-B PRINCIPAL':'NTN-B Principal','FED FUNDS · FAIXA':'Juros do Fed','CPI 12M':'Inflação EUA (CPI)','PCE 12M':'Inflação EUA (PCE)',PAYROLL:'Empregos (Payroll)',DXY:'Dólar global (DXY)','TREASURY 10 ANOS':'Juros EUA 10 anos',NASDAQ:'Nasdaq','BCE DEPÓSITO':'Juros do BCE','HICP 12M':'Inflação zona do euro',DESEMPREGO:'Desemprego','EUR/BRL':'Euro em reais','EUR/USD':'Euro em dólares','10 ANOS · EURO AAA':'Juros euro 10 anos'},nm=x=>NOME[x]||x;
+// só nos históricos, sem quadro no resumo. Ficam no fim da lista de cada aba
+const SOH=['S&P 500','NASDAQ'];
+// EUA e Europa: o clique no quadro mostra ou esconde o gráfico. Aqui, os que começam abertos
+const SEL={'Estados Unidos':['FED FUNDS · FAIXA','CPI 12M','PCE 12M','PAYROLL'],Europa:['BCE DEPÓSITO','HICP 12M','10 ANOS · EURO AAA']};
+// ---- Probabilidades do Fed (método do CME FedWatch, calculado aqui a partir dos futuros de Fed Funds) ----
+// Datas de decisão do Fed. A reunião de outubro/2027 não decide juros, por isso fica fora. Atualizar quando o Fed divulgar 2028.
+const FOMC='2026-10-28 2026-12-09 2027-01-27 2027-03-17 2027-04-28 2027-06-09 2027-07-28 2027-09-15 2027-11-17 2028-01-26';
+const FWL='https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html',MC='FGHJKMNQUVXZ';
+// Ponto de partida: preços da CME na imagem enviada em 30/12/2026
+const FW0={dia:'2026-12-30',p:{ZQZ6:95.9338,ZQF7:95.8325,ZQG7:95.6475,ZQH7:95.5675,ZQJ7:95.4575,ZQK7:95.3775,ZQM7:95.3075,ZQN7:95.2775,ZQQ7:95.2525,ZQU7:95.245,ZQV7:95.2525,ZQX7:95.2675,ZQZ7:95.31}};
+const mesDe=c=>(2020+ +c[3])*12+MC.indexOf(c[2]);
+function fedwatch({dia,p},piso){const reu=FOMC.split(' '),R={},A={};for(const d of reu)R[+d.slice(0,4)*12+ +d.slice(5,7)-1]=+d.slice(8);
+ for(const c in p)A[mesDe(c)]=100-p[c];
+ const fim=Math.max(...Object.keys(R))+1,ult=Math.max(...Object.keys(A)),anc=m=>m in A&&!(m in R)&&m<=fim&&m<ult,nd=m=>new Date(Math.floor(m/12),m%12+1,0).getDate();
+ // o último mês da lista não serve de âncora (é assim que o resultado bate com a tabela da CME de 30/12/2026)
+ // juro no fim do mês m: média do mês seguinte (se sem reunião), ou do próprio mês, ou resolvido de trás para frente
+ const F=m=>anc(m+1)?A[m+1]:anc(m)?A[m]:m+1 in A&&m+1 in R?(()=>{const e=F(m+1),n=nd(m+1),k=R[m+1];return e==null?null:(A[m+1]*n-(n-k)*e)/k})():null;
+ let dist=new Map([[0,1]]);const rows=[];
+ for(const d of reu){if(d<dia)continue;const m=+d.slice(0,4)*12+ +d.slice(5,7)-1,a=F(m-1),n0=nd(m),k0=n0-R[m],b=F(m)??(a!=null&&k0>0?(A[m]*n0-R[m]*a)/k0:null);if(!(m in A)||a==null||b==null)break;
+  const x=(b-a)/.25,k=Math.floor(x+1e-9),q=Math.max(0,x-k),n=new Map(),ad=(i,v)=>n.set(i,(n.get(i)||0)+v);
+  for(const[i,v]of dist){ad(i+k,v*(1-q));ad(i+k+1,v*q)}dist=n;rows.push([d,dist])}
+ const ks=rows.flatMap(([,q])=>[...q].filter(x=>x[1]>=.0005).map(x=>x[0])),lo=Math.min(0,...ks),hi=Math.max(0,...ks);
+ return{rows,cols:[...Array(hi-lo+1)].map((_,i)=>lo+i),piso}}
+// Preços do Fed: no site, os que o robô leu de precos-fed.txt, iguais para todos. No Mac, também os colados na página. Vale o mais novo.
+const fwPrecos=r=>{let l=null;if(LOCAL)try{l=JSON.parse(localStorage.getItem('fedwatch'))}catch(e){}
+ return[FW0,r,l].filter(x=>x?.dia&&x.p).reduce((a,b)=>b.dia>=a.dia?b:a)};
+function lerColado(t){const c=[...t.matchAll(/ZQ([FGHJKMNQUVXZ])\d?(\d)\b/g)].map(x=>'ZQ'+x[1]+x[2]),v=[...t.matchAll(/\b9\d[.,]\d{2,4}\b/g)].map(x=>+x[0].replace(',','.'));
+ if(c.length<3)throw Error('não achei os códigos ZQ');if(c.length!=v.length||new Set(c).size!=c.length)throw Error(`achei ${c.length} códigos e ${v.length} preços`);
+ return Object.fromEntries(c.map((k,i)=>[k,v[i]]))}
+async function fedTabela(){const j0=await memo('json',()=>get('dados.json')).catch(()=>({})),x=fwPrecos(j0.fedprecos),bases=await robo('fedb').catch(()=>[['2026-12-10',4]]);if(!$('fw'))return;
+ const{rows,cols}=fedwatch(x,0),bp=Math.round(metaEm(bases,x.dia)*100),hoje=dia0(),atual=Math.round(metaEm(bases,hoje)*100)==bp,velho=Math.floor((Date.parse(hoje)-Date.parse(x.dia))/864e5);
+ const pc=v=>num(v*100,1)+'%',pp=n=>num(n/100),rot=i=>`${pp(bp+25*i)}-${pp(bp+25*i+25)}%`,lin=rows.filter(r=>r[0]>=hoje).map(([d,q])=>[d,q,[...q].reduce((a,b)=>b[1]>a[1]?b:a)[0]]);
+ const dica=(i,d,v)=>`data-n="${pc(v)} de chance" data-e="Juros entre ${pp(bp+25*i)}% e ${pp(bp+25*i+25)}% após a reunião de ${br(d)}."`;
+ $('fw').innerHTML=`<div class="sc pc"><table class="fw"><thead><tr><th>Reunião</th>${cols.map(i=>`<th>${rot(i)}${i?'':'<br>'+(atual?'faixa atual':'faixa em '+br(x.dia))}</th>`).join('')}</tr></thead><tbody>${lin.map(([d,q,mx])=>`<tr><td>${br(d)}</td>${cols.map(i=>`<td class="${i==mx?'mx':i>=Math.min(0,mx)&&i<=Math.max(0,mx)?'cm':''}" ${dica(i,d,q.get(i)||0)}>${pc(q.get(i)||0)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <div class="cel">${lin.map(([d,q,mx])=>`<div class="re"><p>${br(d)}</p>${cols.filter(i=>(q.get(i)||0)>=.01).map(i=>`<div class="${i==mx?'a':''}"><span>${rot(i)}</span><i style="width:${q.get(i)*100}%"></i><span>${pc(q.get(i))}</span></div>`).join('')}</div>`).join('')}</div>
+ <div class="ft"><span><i class="sq mx"></i>mais provável</span><span class="pc"><i class="sq cm"></i>entre a ${atual?'faixa atual':'faixa em '+br(x.dia)} e a mais provável</span><span>Preços da CME de ${br(x.dia)}${velho>1?` <span class="dn">(há ${velho} dias)</span>`:''}. Cálculo próprio com o método do CME FedWatch.</span></div>
+ ${LOCAL?`<details><summary>Atualizar a tabela com os preços de hoje</summary>1. Abra o <a href="${FWL}" target="_blank" rel="noopener">CME FedWatch</a> e clique em <strong>Probabilities</strong>.<br>2. Selecione e copie o quadro <strong>FED FUND FUTURES</strong>, com os códigos e os preços.<br>3. Cole na caixa abaixo e clique em Calcular.<br>ZQ é o código do contrato futuro de juros do Fed na bolsa de Chicago. A letra seguinte indica o mês, e o número, o ano: ZQF7 é janeiro de 2027.<textarea id="fwt" rows="4" placeholder="Exemplo:&#10;ZQF7 ZQG7 ZQH7&#10;95.8325 95.6475 95.5675" aria-label="Preços copiados do CME FedWatch"></textarea><button id="fwb">Calcular</button> <span id="fwe" class="dn"></span></details>`:''}`;
+ if(LOCAL)$('fwb').onclick=()=>{try{if(!$('fwt').value.trim())throw Error('a caixa está vazia. Cole nela o quadro copiado do site da CME');const n={dia:dia0(),p:lerColado($('fwt').value)};if(!fedwatch(n,0).rows.length)throw Error('faltam meses para calcular');localStorage.setItem('fedwatch',JSON.stringify(n));fedTabela()}catch(e){$('fwe').textContent='Não consegui: '+e.message}}}
+function market(){const f=$('fs1');f.hidden=reg!='Estados Unidos';
+ f.innerHTML=f.hidden?'':`<div class="hd"><h2>Probabilidades de juros nas reuniões do Fed ${inf('Probabilidades do Fed','Chance de cada faixa de juros após cada reunião, calculada com os preços dos contratos futuros negociados em Chicago.')}</h2></div><div id="fw"></div>`;if(!f.hidden)fedTabela()}
+// janelas: [anos, nome, nome curto para o celular]
+const JAN=[[.25,'3 meses','3m'],[.5,'6 meses','6m'],[1,'1 ano','1a'],[3,'3 anos','3a'],[5,'5 anos','5a'],[10,'10 anos','10a'],[20,'20 anos','20a']];
+// período mostrado nos gráficos, em meses atrás: [início, fim]. A escala da barra dá mais espaço aos meses recentes
+const MAX=240,posM=m=>1-Math.sqrt(m/MAX),mesP=p=>Math.round(MAX*(1-Math.min(1,Math.max(0,p)))**2),MINP=3;let per=[60,0];
+// volta m meses sem pular o fim do mês: 31/05 menos 3 meses é 28/02, não 03/03
+const recua=(d,m)=>{const q=d.getDate();d.setMonth(d.getMonth()-m);if(d.getDate()!=q)d.setDate(0);return d};
+const mesAtras=m=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-m);return d},rotM=m=>m?mesAtras(m).toLocaleDateString('pt-BR',{month:'short',year:'numeric'}).replace('. de ','/').replace(' de ','/'):'hoje';
+const marcaJan=()=>{const[a,b]=per,i=$('b0'),f=$('b1');[...$('win').children,...$('aw').children].forEach(x=>x.setAttribute('aria-pressed',!b&&x.dataset.j*12==a));
+ i.value=posM(a)*1e3;f.value=posM(b)*1e3;i.setAttribute('aria-valuetext',rotM(a));f.setAttribute('aria-valuetext',rotM(b));i.style.zIndex=a+b<MAX?3:2;f.style.zIndex=a+b<MAX?2:3;
+ $('bx').style.left=posM(a)*100+'%';$('bx').style.right=(1-posM(b))*100+'%';$('bt').textContent=`${rotM(a)} até ${rotM(b)}`};
+let quadro=0;const muda=(a,b)=>{per=[a,b];marcaJan();cancelAnimationFrame(quadro);quadro=requestAnimationFrame(()=>load(true))};
+const ponta=(k,m)=>k?muda(per[0],Math.max(0,Math.min(m,per[0]-MINP))):muda(Math.min(MAX,Math.max(m,per[1]+MINP)),per[1]);
+[0,1].forEach(k=>{const e=$('b'+k);e.oninput=()=>ponta(k,mesP(e.value/1e3));
+ e.onkeydown=t=>{const q={ArrowLeft:1,ArrowDown:1,ArrowRight:-1,ArrowUp:-1,PageDown:12,PageUp:-12,Home:MAX,End:-MAX}[t.key];if(q){t.preventDefault();ponta(k,per[k]+q)}}});
+// arrastar a faixa do meio leva o período inteiro
+$('bx').onpointerdown=e=>{const[a,b]=per,q=$('br').getBoundingClientRect(),m=t=>mesP((t.clientX-q.left)/q.width),m0=m(e);$('bx').setPointerCapture(e.pointerId);
+ $('bx').onpointermove=t=>{const d=Math.max(-b,Math.min(MAX-a,m(t)-m0));muda(a+d,b+d)}};
+$('bx').onpointerup=$('bx').onpointercancel=()=>{$('bx').onpointermove=null};
+$('win').innerHTML=JAN.map(([v,l,c])=>`<button id="j${v*100}" data-j="${v}" aria-label="${l}" title="${l}">${c}</button>`).join('');$('aw').innerHTML=$('win').innerHTML.replace(/ id="[^"]*"/g,'');marcaJan();
+function regra(){const c={Brasil:'No Ibovespa','Estados Unidos':'Nas bolsas (S&amp;P 500 e Nasdaq)'}[reg],r=`<span><span class="dn">Vermelho</span>: alta</span><span><span class="up">Verde</span>: queda</span>${c?`<span>${c} é o contrário: alta em verde, queda em vermelho.</span>`:''}`;
+ $('r1').innerHTML=SEL[reg]?'':r;$('t1').textContent=SEL[reg]?'Resumo':'Indicadores';$('dica').hidden=!SEL[reg];$('r2').innerHTML=r+'<span>A cor de cada gráfico compara o início e o fim do período escolhido.</span>'}
+function marcaSel(){R[reg].forEach(([x],i)=>{const so=SOH.includes(x),on=so||!SEL[reg]||SEL[reg].includes(x),k=$('kp').children[i];$('ch').children[i].hidden=!on;if(k&&SEL[reg]){k.classList.toggle('lig',on);k.setAttribute('aria-pressed',on)}})}
+function alterna(k){const l=SEL[reg],n=k.dataset.s,i=l.indexOf(n);if(i<0)l.push(n);else if(l.length>1)l.splice(i,1);marcaSel()}
+$('kp').onclick=e=>{const k=e.target.closest('[data-s]');if(k)alterna(k)};
+$('kp').onkeydown=e=>{if(e.target.dataset.s&&/^(Enter| )$/.test(e.key)){e.preventDefault();alterna(e.target)}};
+function load(keep){const n=++run,list=R[reg],[A,B]=per,w=(A-B)/12,nj=JAN.find(x=>!B&&x[0]*12==A);$('fs').hidden=reg!='Brasil';regra();
+ if(keep!==true){$('kp').style.setProperty('--n',list.filter(x=>!SOH.includes(x[0])).length);$('ch').classList.toggle('semv',!!SEL[reg]);
+  $('kp').innerHTML=list.filter(x=>!SOH.includes(x[0])).map(([x])=>`<div class="c" tabindex="0" data-n="${esc(nm(x))}" data-e="${esc(EXP[x])}"${SEL[reg]?` role="button" data-s="${esc(x)}"`:''}><div class="l">${esc(nm(x))}<span class="i" aria-hidden="true">i</span></div><div class="cp"><div class="n">...</div></div></div>`).join('');
+  $('ch').innerHTML=list.map(([x],i)=>`<div class="c${SOH.includes(x)?' vn':''}"><div class="l">${esc(nm(x))}<span class="bs"><button class="ex" data-x="${i}" aria-label="Ampliar ${esc(nm(x))}" title="Ampliar"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2h4v4M6 14H2v-4M14 2 9.5 6.5M2 14l4.5-4.5"/></svg></button>${inf(esc(nm(x)),EXP[x])}</span></div><div class="cp"><div class="n">...</div></div></div>`).join('');marcaSel()}
+ const atr=[],cs=t=>t=='m'?0:2;Promise.all(list.map(async([name,t,s,fn],i)=>{const k=$('kp').children[i]?.querySelector('.cp')||document.createElement('div'),c=$('ch').children[i].querySelector('.cp');try{
+  const ipca=name=='IPCA 12M',faixa=name.startsWith('FED'),passo=degrau(name),mes=mensal(name);
+  const[d,ms,base]=await Promise.all([memo(reg+name,fn),ipca?sgs(13521,22).catch(()=>0):0,faixa?robo('fedb'):name=='SELIC'?memo('BrasilIPCA 12M',()=>sgs(13522,21)).catch(()=>0):0]);if(n!=run)return;
+  const[dt,v]=d.at(-1),dif=(x,y)=>t=='p'?[x-y,' p.p.']:t=='m'?[x-y,' mil']:[(x/y-1)*100,'%'],ult=passo?d.findLastIndex(x=>x[1]!=v):-1,[m,u]=dif(v,(passo?d[ult]||d.at(-1):d.at(-2)||d.at(-1))[1]);
+  const velho=(Date.now()-Date.parse(dt))/864e5>(mes?105:faixa?9:passo?1e9:7);if(velho)atr.push(`${nm(name)} (${quando(Date.parse(dt),mes)})`);
+  const txt=faixa?`${num(metaEm(base,dt))}% a ${num(v)}%`:val(v,t),fx=faixa?' fx':'',cl=cls(m,s);
+  k.innerHTML=`<div class="n${fx}">${txt}</div><div class="d ${cl}">${cl?(m>0?'↑':'↓')+' '+sg(m,cs(t))+u:'● estável'}</div><div class="dt">${passo?'Última mudança':'Última variação'}<br>${ult>=0?br(d[ult+1][0]):quando(Date.parse(dt),mes)}${velho?'<br>● atrasado':''}</div>`;
+  const a=mes?new Date(dt+'T12:00'):new Date();const z=new Date(a);recua(a,A);recua(z,B);const de=dia0(a),ate=B?dia0(z):'9999',f=d.filter(x=>x[0]>=de&&x[0]<=ate);
+  if(f.length<2){limpa(c);c.innerHTML=`<div class="d sd">Sem dados neste período. O histórico disponível começa em ${br(d[0][0])}.</div>`;return}
+  const ma=x=>iso(new Date(x)).slice(0,7).split('-').reverse().join('/'),[df,vf]=f.at(-1),txf=B?(faixa?`${num(metaEm(base,df))}% a ${num(vf)}%`:val(vf,t)):txt;
+  const[dl,du]=dif(vf,f[0][1]),cc=cls(dl,s),cor=cc?`var(--${cc})`:CIN,curta=Date.parse(f[0][0])-Date.parse(de)>75*864e5;
+  const t0=Date.parse(f[0][0]),t1=Date.parse(df),lab=[0,.33,.67,1].map(q=>{const x=mes?f[Math.round(q*(f.length-1))][0]:iso(new Date(t0+q*(t1-t0)));return`<span>${w<1&&!mes?x.slice(8)+'/'+x.slice(5,7):+x.slice(5,7)+'/'+x.slice(0,4)}</span>`}).join('');
+  let refs=[],nota='',leg;
+  let marcas=[];
+  if(name.startsWith('NTN-B')){const vs=await robo('ntnbpv').catch(()=>[]);if(n!=run)return;const atual=vs.at(-1)?.[1],na=vs.filter(x=>x[0]>f[0][0]&&x[0]<=df);marcas=na.map(([x,y])=>[x,y]);
+   if(atual){nota=`<div class="d">${B?`Vencimento em ${ma(Date.parse(df))}: ${esc(vs.filter(x=>x[0]<=df).at(-1)?.[1]||'')}`:`Vencimento hoje: ${esc(atual)}`}${na.length?'. O tracejado marca a troca de título':''}</div>`;k.querySelector('.dt').insertAdjacentHTML('beforebegin',`<div class="dt">Vencimento ${esc(atual)}</div>`)}
+   leg=x=>'Vencimento '+(vs.filter(y=>y[0]<=x).at(-1)?.[1]||'')}
+  if(faixa)refs=[{v:f.map(x=>metaEm(base,x[0])),c:'#c9c9c9',n:'Base'}];
+  if(name=='SELIC'&&base?.length){refs=[{v:f.map(x=>((1+x[1]/100)/(1+metaEm(base,x[0])/100)-1)*100),c:'#d0d0d0',n:'Real',tr:'.1 5'}];nota='<div class="d">Pontilhado: juro real, a Selic descontada a inflação de 12 meses</div>'}
+  if(/^(HICP|PCE)/.test(name)&&!B){const q=v-2;if(w<=1)refs=[{v:f.map(()=>2),c:CIN,n:'Meta'}];nota=`<div class="d">${Math.abs(q)<.005?'Na meta de 2%':`${num(Math.abs(q))} p.p. ${q<0?'abaixo':'acima'} da meta de 2%`}</div>`}
+  if(ipca&&!B){if(ms?.length){const me=f.map(x=>metaEm(ms,x[0])),te=f.map((x,k)=>me[k]+tol(x[0])),g=v-te.at(-1),q=v-me.at(-1);
+    if(w<=1)refs=[{v:te,c:'#fff',n:'Teto'},{v:me,c:CIN,n:'Meta'}];
+    nota=`<div class="d">${g>.004?`${num(g)} p.p. acima do teto da meta`:g>-.005?'No teto da meta':`Dentro do teto, ${num(Math.abs(q))} p.p. ${q<0?'abaixo':'acima'} da meta`}</div>`}
+   else nota='<div class="d">A meta do Banco Central não carregou agora</div>'}
+  limpa(c);
+  c.innerHTML=`<div class="row"><span class="n${fx}">${txf}</span><span class="d ${cc}">${dl<0?'▼':dl>0?'▲':'●'} ${sg(dl,cs(t))}${du} ${curta&&!B?`desde ${br(f[0][0])}`:nj?'em '+nj[1]:`de ${ma(t0)} a ${ma(t1)}`}</span></div>${nota}${graf('h'+i,f,{marcas,leg,refs,cor,deg:passo,mes,fmt:x=>val(x,t)})}<div class="x${refs.length?' rr':''}">${lab}</div>`;if(amp==i)pinta()
+ }catch(e){const veio=await memo('json',()=>get('dados.json')).catch(()=>0);if(n==run)for(const el of[k,c])el.innerHTML=`<div class="n">Falhou</div><div class="d">${!/^(SELIC|IPCA|USD.BRL|HICP|DESEMPREGO)/.test(name)?(veio?'A fonte não respondeu na última busca':'Rode o robô para gerar dados.json'):esc(e.message)}</div>`}})).then(()=>{if(n!=run)return;const a=$('av');a.hidden=!atr.length;a.textContent=atr.length>1?`● ${atr.length} dados atrasados`:'● 1 dado atrasado';a.dataset.n='Sem número novo há vários dias';a.dataset.e=atr.join('; ')+'.'+(LOCAL?' Rode o robô ou confira a fonte.':'')})}
+// ---- gráfico ampliado: copia o conteúdo do quadro e acompanha as mudanças de período
+let amp=-1,volta0=null;
+const pinta=()=>{const c=$('ch').children[amp];limpa($('ac'));$('an').textContent=nm(R[reg][amp][0]);$('ac').innerHTML=c.querySelector('.cp').innerHTML};
+const amplia=i=>{volta0=document.activeElement;some();amp=i;$('amp').hidden=false;$('app').inert=true;document.body.style.overflow='hidden';pinta();$('ax').focus({focusVisible:false})};
+const fecha=()=>{if(amp<0)return;some();amp=-1;$('amp').hidden=true;$('app').inert=false;document.body.style.overflow='';volta0?.focus?.({preventScroll:true,focusVisible:false})};
+$('ch').onclick=e=>{const b=e.target.closest('[data-x]'),g=e.target.closest('.gx');if(b)amplia(+b.dataset.x);else if(g&&e.pointerType=='mouse')amplia([...$('ch').children].indexOf(g.closest('.c')))};
+$('ax').onclick=fecha;document.addEventListener('keydown',e=>{if(e.key=='Escape')fecha()});
+$('aw').onclick=e=>{const b=e.target.closest('button');if(b)muda(b.dataset.j*12,0)};
+// [indicador no Olinda, rótulo, legenda, sinal, sufixo, casas]
+const F=[['IPCA','IPCA','% a.a.',-1,'%',2],['IGP-M','IGP-M','% a.a.',-1,'%',2],['Selic','SELIC','% a.a. · fim do período',-1,'%',2],['PIB Total','PIB','var. real · % a.a.',1,'%',2],['Câmbio','CÂMBIO','USD/BRL · fim do período',-1,'',2],['Conta corrente','CONTA CORRENTE','US$ bilhões',1,'',1],['Dívida líquida do setor público','DÍVIDA LÍQ.','setor público · % PIB',-1,'%',1]];
+const FEXP=["Inflação que o mercado espera para cada ano.", "Inflação esperada pelo índice usado em muitos contratos de aluguel.", "Taxa básica de juros que o mercado espera para o fim de cada ano.", "Crescimento da economia que o mercado espera para cada ano.", "Preço do dólar que o mercado espera para o fim de cada ano.", "Saldo das trocas do Brasil com o exterior. Negativo significa que sai mais dinheiro do que entra.", "Dívida do governo, descontado o que ele tem a receber, comparada ao tamanho da economia."];
+let runF=0;
+// em janeiro a tabela ainda começa no ano anterior, porque o IPCA de dezembro só sai no meio do mês
+async function focus(){const n=++runF,y0=new Date().getMonth()?Y:Y-1,yr=[y0,y0+1,y0+2,y0+3],ini=iso(new Date(Date.now()-45*864e5));
+ // monta tudo uma vez; depois cada linha é trocada sozinha, assim que a sua consulta termina
+ if(!$('fb'))$('fc').innerHTML=`<div class="sc pc"><table><thead><tr><th>Indicador</th>${yr.map(y=>`<th>${y}</th>`).join('')}</tr></thead><tbody id="fb">${F.map(([,lab,sub],i)=>`<tr><td><span class="nm">${lab}${inf(lab,FEXP[i])}</span><small>${sub}</small></td><td colspan="4" class="d">Carregando...</td></tr>`).join('')}</tbody></table></div><div class="cel" id="fm">${F.map(([,lab,sub],i)=>`<div class="fo"><p>${lab} <small>${sub}</small>${inf(lab,FEXP[i])}</p><div class="fl d">Carregando...</div></div>`).join('')}</div>`;
+ await Promise.all(F.map(async([ind,,,s,suf,cs],i)=>{let meta='',pc,ce;try{
+  const q=encodeURIComponent(`Indicador eq '${ind}' and baseCalculo eq 0 and Data ge '${ini}'`);
+  const v=await get(`https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais?$filter=${q}&$orderby=Data%20desc&$top=2000&$format=json`).then(j=>j.value).catch(async e=>{const c=(await get('dados.json').catch(()=>({}))).focus?.[ind];if(!c)throw e;return c});
+  const L=yr.map((y,k)=>{const h=v.filter(o=>+o.DataReferencia==y);if(!h.length)return null;
+   const lim=iso(new Date(Date.parse(h[0].Data)-28*864e5)),de=h.findIndex(o=>o.Data<=lim),wk=h.slice(0,de<0?h.length:de+1).map(o=>[o.Data,o.Mediana]).reverse();
+   // wk: todas as coletas das últimas 4 semanas; a primeira é a mais recente com pelo menos 28 dias
+   const d=wk.at(-1)[1]-wk[0][1],cl=cls(d,s),cor=cl?`var(--${cl})`:CIN,fmt=x=>num(x,cs)+suf;
+   if(ind=='IPCA'&&y==Y)meta=`Coleta de ${br(h[0].Data)}, ${h[0].numeroRespondentes} instituições, BCB Olinda.`;
+   return[p=>graf(p+i+'-'+k,wk,{mini:1,cor,fmt}),`<b>${fmt(h[0].Mediana)}</b>`,`<span class="d ${cl}">${cl?(d>0?'↑':'↓')+' '+sg(d):'●'}</span>`]});
+  pc=L.map(l=>l?`<td><div class="v">${l[0]('p')}${l[1]}${l[2]}</div></td>`:'<td>s/d</td>').join('');
+  ce=L.map((l,k)=>`<div class="y"><span>${yr[k]}</span>${l?l[0]('c')+l[1]+l[2]:'<span>s/d</span>'}</div>`).join('')
+ }catch(e){ce=`<span class="dn">Não foi possível carregar agora (${esc(e.message)})</span>`;pc=`<td colspan="4">${ce}</td>`}
+  if(n!=runF)return;const tr=$('fb').children[i],fl=$('fm').children[i].querySelector('.fl');limpa(tr);limpa(fl);
+  while(tr.children.length>1)tr.lastChild.remove();tr.insertAdjacentHTML('beforeend',pc);fl.innerHTML=ce;if(ind=='IPCA')$('ft').textContent=meta}))}
+// ---- balão: explicação de cada dado e leitura dos gráficos
+const tip=$('tip');let ativo=null;
+const some=()=>{tip.classList.remove('on');ativo?.classList.remove('on');ativo=null};
+function poe(cx,cima,baixo){const r=tip.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-r.width-8,cx-r.width/2))+'px';tip.style.top=(cima-r.height-10>4?cima-r.height-10:baixo+10)+'px';tip.classList.add('on')}
+const el=(t,s,c)=>{const e=document.createElement(t);if(c){const k=document.createElement('em');k.style.background=c;e.append(k)}e.append(s);return e};
+function explica(a){some();tip.replaceChildren(el('b',a.dataset.n),a.dataset.e);const r=a.getBoundingClientRect();poe(r.left+r.width/2,r.top,r.bottom)}
+function le(g,i){const o=G[g.dataset.g];i=Math.max(0,Math.min(o.d.length-1,i));g.i=i;if(ativo!=g){some();ativo=g;g.classList.add('on')}
+ const[t,v]=o.d[i],x=o.X(t)/10,y=o.Yv(v);g.querySelector('u').style.left=x+'%';const s=g.querySelector('s'),r=g.getBoundingClientRect();s.style.left=x+'%';s.style.top=g.querySelector('svg').clientHeight*y/100+'px';
+ tip.replaceChildren(el('b',o.fmt(v),o.refs.length?o.cor:''),...o.refs.map(q=>el('span',`${q.n} ${num(q.v[i])}%`,q.c)),el('span',quando(t,o.mes)),...(o.leg?[el('span',o.leg(iso(new Date(t))))]:[]));poe(r.left+r.width*x/100,r.top,r.bottom)}
+const doX=(g,cx)=>{const o=G[g.dataset.g],r=g.getBoundingClientRect(),q=(cx-r.left)/r.width*1000;let m=0;o.d.forEach((p,i)=>{if(Math.abs(o.X(p[0])-q)<Math.abs(o.X(o.d[m][0])-q))m=i});le(g,m)};
+const acao=e=>{const g=e.target.closest?.('.gx'),a=e.target.closest?.('[data-e]');g?doX(g,e.clientX):a?explica(a):some()};
+document.addEventListener('pointermove',e=>{if(e.pointerType=='mouse'||e.target.closest?.('.gx'))acao(e)});document.addEventListener('pointerdown',acao);
+document.addEventListener('focusin',e=>{if(!e.target.matches(':focus-visible'))return;const g=e.target.closest('.gx');g?le(g,1e9):e.target.dataset.e&&explica(e.target)});
+document.addEventListener('focusout',e=>e.relatedTarget?.matches(':focus-visible')!==false&&e.target.matches(':focus-visible')&&some());document.addEventListener('scroll',some,true);document.documentElement.addEventListener('pointerleave',e=>e.pointerType=='mouse'&&some());
+document.addEventListener('keydown',e=>{if(e.key=='Escape')some();const g=e.target.closest?.('.gx'),p={ArrowLeft:-1,ArrowRight:1}[e.key];if(g&&p){e.preventDefault();le(g,(g.i??1e9)+p)}});
+const limpa=e=>{if(ativo&&e.contains(ativo))some()};
+function abas(){$('abas').innerHTML=Object.keys(R).map(r=>`<button role="tab" aria-selected="${r==reg}" data-r="${r}">${r}</button>`).join('')}
+$('abas').onclick=e=>{const b=e.target.closest('button');if(!b)return;reg=b.dataset.r;some();[...$('abas').children].forEach(x=>x.setAttribute('aria-selected',x==b));market();load();$('app').scrollTop=0};
+$('tel').onclick=()=>{const f=document.body.classList.toggle('fone');$('tel').textContent=f?'Computador':'Celular';$('tel').setAttribute('aria-pressed',f);some();scrollTo(0,0);$('app').scrollTop=0};
+const hora=()=>$('hr').textContent='Consultado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+const sync=()=>{cache={};load(true);focus();hora()};
+const recarrega=()=>{try{sessionStorage.setItem('volta',JSON.stringify([reg,per,scrollY,document.body.classList.contains('fone'),$('app').scrollTop,SEL]))}catch(e){}location.reload()};
+const aberta=Date.now(),auto=()=>LOCAL&&Date.now()-aberta>18e5&&!$('fwt')?.value&&!ativo&&amp<0?recarrega():sync();
+setInterval(auto,3e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)auto()});
+$('win').onclick=e=>{const b=e.target.closest('button');if(b)muda(b.dataset.j*12,0)};$('rf').onclick=()=>LOCAL?recarrega():sync();
+let volta=null;try{volta=JSON.parse(sessionStorage.getItem('volta'));sessionStorage.removeItem('volta')}catch(e){}
+if(volta&&R[volta[0]]){reg=volta[0];for(const r in SEL)if(volta[5]?.[r]?.length)SEL[r]=volta[5][r].filter(x=>!SOH.includes(x));if(Array.isArray(volta[1])){per=volta[1];marcaJan()}if(volta[3])$('tel').click()}
+abas();market();load();focus();hora();
+if(volta)setTimeout(()=>{scrollTo(0,volta[2]);$('app').scrollTop=volta[4]},400);
+</script></body></html>
