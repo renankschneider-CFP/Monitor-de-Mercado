@@ -1,0 +1,14 @@
+name: Testar fontes
+on:
+  workflow_dispatch:
+  push:
+    paths: [testar-fontes.sh, .github/workflows/testar-fontes.yml]
+permissions:
+  contents: read
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash testar-fontes.sh
