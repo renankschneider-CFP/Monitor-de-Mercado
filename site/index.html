@@ -221,14 +221,16 @@ function market(){const f=$('fs1');f.hidden=reg!='Estados Unidos';
 // janelas: [anos, nome, nome curto para o celular]
 const JAN=[[.25,'3 meses','3m'],[.5,'6 meses','6m'],[1,'1 ano','1a'],[3,'3 anos','3a'],[5,'5 anos','5a'],[10,'10 anos','10a'],[20,'20 anos','20a']];
 // período mostrado nos gráficos, em meses atrás: [início, fim]. A escala da barra dá mais espaço aos meses recentes
-const MAX=240,posM=m=>1-Math.sqrt(m/MAX),mesP=p=>Math.round(MAX*(1-Math.min(1,Math.max(0,p)))**2),MINP=3;let per=[60,0];
+const MAX=240,posM=m=>1-Math.sqrt(m/MAX),mesP=p=>Math.round(MAX*(1-Math.min(1,Math.max(0,p)))**2),MINP=3;let per=[12,0],ytd=false;
+// YTD: só o ano atual, medido a partir do último número do ano anterior
+const mesAno=()=>new Date().getMonth()+1,poeYtd=()=>{per=[mesAno(),0];ytd=true};
 // volta m meses sem pular o fim do mês: 31/05 menos 3 meses é 28/02, não 03/03
 const recua=(d,m)=>{const q=d.getDate();d.setMonth(d.getMonth()-m);if(d.getDate()!=q)d.setDate(0);return d};
 const mesAtras=m=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-m);return d},rotM=m=>m?mesAtras(m).toLocaleDateString('pt-BR',{month:'short',year:'numeric'}).replace('. de ','/').replace(' de ','/'):'hoje';
-const marcaJan=()=>{const[a,b]=per,i=$('b0'),f=$('b1');[...$('win').children,...$('aw').children].forEach(x=>x.setAttribute('aria-pressed',!b&&x.dataset.j*12==a));
+const marcaJan=()=>{const[a,b]=per,i=$('b0'),f=$('b1');[...$('win').children,...$('aw').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.j=='ytd'?ytd:!ytd&&!b&&x.dataset.j*12==a));
  i.value=posM(a)*1e3;f.value=posM(b)*1e3;i.setAttribute('aria-valuetext',rotM(a));f.setAttribute('aria-valuetext',rotM(b));i.style.zIndex=a+b<MAX?3:2;f.style.zIndex=a+b<MAX?2:3;
- $('bx').style.left=posM(a)*100+'%';$('bx').style.right=(1-posM(b))*100+'%';$('bt').textContent=`${rotM(a)} até ${rotM(b)}`};
-let quadro=0;const muda=(a,b)=>{per=[a,b];marcaJan();cancelAnimationFrame(quadro);quadro=requestAnimationFrame(()=>load(true))};
+ $('bx').style.left=posM(a)*100+'%';$('bx').style.right=(1-posM(b))*100+'%';$('bt').textContent=ytd?`${new Date().getFullYear()} até hoje`:`${rotM(a)} até ${rotM(b)}`};
+let quadro=0;const muda=(a,b,y)=>{if(y)poeYtd();else{per=[a,b];ytd=false}marcaJan();cancelAnimationFrame(quadro);quadro=requestAnimationFrame(()=>load(true))};
 const ponta=(k,m)=>k?muda(per[0],Math.max(0,Math.min(m,per[0]-MINP))):muda(Math.min(MAX,Math.max(m,per[1]+MINP)),per[1]);
 [0,1].forEach(k=>{const e=$('b'+k);e.oninput=()=>ponta(k,mesP(e.value/1e3));
  e.onkeydown=t=>{const q={ArrowLeft:1,ArrowDown:1,ArrowRight:-1,ArrowUp:-1,PageDown:12,PageUp:-12,Home:MAX,End:-MAX}[t.key];if(q){t.preventDefault();ponta(k,per[k]+q)}}});
@@ -236,7 +238,8 @@ const ponta=(k,m)=>k?muda(per[0],Math.max(0,Math.min(m,per[0]-MINP))):muda(Math.
 $('bx').onpointerdown=e=>{const[a,b]=per,q=$('br').getBoundingClientRect(),m=t=>mesP((t.clientX-q.left)/q.width),m0=m(e);$('bx').setPointerCapture(e.pointerId);
  $('bx').onpointermove=t=>{const d=Math.max(-b,Math.min(MAX-a,m(t)-m0));muda(a+d,b+d)}};
 $('bx').onpointerup=$('bx').onpointercancel=()=>{$('bx').onpointermove=null};
-$('win').innerHTML=JAN.map(([v,l,c])=>`<button id="j${v*100}" data-j="${v}" aria-label="${l}" title="${l}">${c}</button>`).join('');$('aw').innerHTML=$('win').innerHTML.replace(/ id="[^"]*"/g,'');marcaJan();
+const clicaJan=e=>{const b=e.target.closest('button');if(b)b.dataset.j=='ytd'?muda(0,0,true):muda(b.dataset.j*12,0)};
+$('win').innerHTML=JAN.map(([v,l,c])=>(v==1?'<button id="jytd" data-j="ytd" aria-label="Ano atual (YTD)" title="Ano atual, desde o último número do ano anterior">YTD</button>':'')+`<button id="j${v*100}" data-j="${v}" aria-label="${l}" title="${l}">${c}</button>`).join('');$('aw').innerHTML=$('win').innerHTML.replace(/ id="[^"]*"/g,'');marcaJan();
 function regra(){const c={Brasil:'No Ibovespa','Estados Unidos':'Nas bolsas (S&amp;P 500 e Nasdaq)'}[reg],r=`<span><span class="dn">Vermelho</span>: alta</span><span><span class="up">Verde</span>: queda</span>${c?`<span>${c} é o contrário: alta em verde, queda em vermelho.</span>`:''}`;
  $('r1').innerHTML=r;$('r2').innerHTML=r+'<span>A cor de cada gráfico compara o início e o fim do período escolhido.</span>'}
 // o histórico só existe na tela quando há algum gráfico aberto; sem ele, a legenda de cores fica no resumo
@@ -245,7 +248,8 @@ function marcaSel(){const l=SEL[reg];R[reg].forEach(([x],i)=>{$('ch').children[i
 function alterna(k){const l=SEL[reg],n=k.dataset.s,i=l.indexOf(n);if(i<0)l.push(n);else l.splice(i,1);marcaSel()}
 $('kp').onclick=$('so').onclick=e=>{const k=e.target.closest('[data-s]');if(k)alterna(k)};
 $('kp').onkeydown=e=>{if(e.target.dataset.s&&/^(Enter| )$/.test(e.key)){e.preventDefault();alterna(e.target)}};
-function load(keep){const n=++run,list=R[reg],[A,B]=per,w=(A-B)/12,nj=JAN.find(x=>!B&&x[0]*12==A);$('fs').hidden=reg!='Brasil';regra();
+function load(keep){if(ytd){poeYtd();marcaJan()}
+ const n=++run,list=R[reg],[A,B]=per,AN=ytd?String(new Date().getFullYear()):'',w=AN&&A>6?1:(A-B)/12,nj=AN?[0,AN]:JAN.find(x=>!B&&x[0]*12==A);$('fs').hidden=reg!='Brasil';regra();
  if(keep!==true){$('kp').style.setProperty('--n',list.filter(x=>!SOH.includes(x[0])).length);$('ch').classList.add('semv');
   const so=list.filter(x=>SOH.includes(x[0]));$('so').hidden=!so.length;$('so').innerHTML=so.length?'<span class="d">Bolsas</span>'+so.map(([x])=>`<button data-s="${esc(x)}">${esc(nm(x))}</button>`).join(''):'';
   $('kp').innerHTML=list.filter(x=>!SOH.includes(x[0])).map(([x])=>`<div class="c" tabindex="0" data-n="${esc(nm(x))}" data-e="${esc(EXP[x])}" role="button" data-s="${esc(x)}"><div class="l">${esc(nm(x))}<span class="i" aria-hidden="true">i</span></div><div class="cp"><div class="n">...</div></div></div>`).join('');
@@ -257,11 +261,11 @@ function load(keep){const n=++run,list=R[reg],[A,B]=per,w=(A-B)/12,nj=JAN.find(x
   const velho=(Date.now()-Date.parse(dt))/864e5>(mes?105:faixa?9:passo?1e9:7);if(velho)atr.push(`${nm(name)} (${quando(Date.parse(dt),mes)})`);
   const txt=faixa?`${num(metaEm(base,dt))}% a ${num(v)}%`:val(v,t),fx=faixa?' fx':'',cl=cls(m,s);
   k.innerHTML=`<div class="n${fx}">${txt}</div><div class="d ${cl}">${cl?(m>0?'↑':'↓')+' '+sg(m,cs(t))+u:'● estável'}</div><div class="dt">${passo?'Última mudança':'Última variação'}<br>${ult>=0?br(d[ult+1][0]):quando(Date.parse(dt),mes)}${velho?'<br>● atrasado':''}</div>`;
-  const a=mes?new Date(dt+'T12:00'):new Date();const z=new Date(a);recua(a,A);recua(z,B);const de=dia0(a),ate=B?dia0(z):'9999',f=d.filter(x=>x[0]>=de&&x[0]<=ate);
-  if(f.length<2){limpa(c);c.innerHTML=`<div class="d sd">Sem dados neste período. O histórico disponível começa em ${br(d[0][0])}.</div>`;return}
+  const a=mes?new Date(dt+'T12:00'):new Date();const z=new Date(a);recua(a,A);recua(z,B);const k0=AN?d.findIndex(x=>x[0]>=AN):0,f0=AN&&k0>=0?d.slice(Math.max(0,k0-1)):[],de=AN?f0[0]?.[0]:dia0(a),ate=B?dia0(z):'9999',f=AN?f0:d.filter(x=>x[0]>=de&&x[0]<=ate);
+  if(f.length<2){limpa(c);c.innerHTML=`<div class="d sd">${AN?`Ainda não há números de ${AN} para este indicador. O mais recente é de ${quando(Date.parse(dt),mes)}.`:`Sem dados neste período. O histórico disponível começa em ${br(d[0][0])}.`}</div>`;if(amp==i)pinta();return}
   const ma=x=>iso(new Date(x)).slice(0,7).split('-').reverse().join('/'),[df,vf]=f.at(-1),txf=B?(faixa?`${num(metaEm(base,df))}% a ${num(vf)}%`:val(vf,t)):txt;
   const[dl,du]=dif(vf,f[0][1]),cc=cls(dl,s),cor=cc?`var(--${cc})`:CIN,curta=Date.parse(f[0][0])-Date.parse(de)>75*864e5;
-  const t0=Date.parse(f[0][0]),t1=Date.parse(df),lab=[0,.33,.67,1].map(q=>{const x=mes?f[Math.round(q*(f.length-1))][0]:iso(new Date(t0+q*(t1-t0)));return`<span>${w<1&&!mes?x.slice(8)+'/'+x.slice(5,7):+x.slice(5,7)+'/'+x.slice(0,4)}</span>`}).join('');
+  const t0=Date.parse(f[0][0]),t1=Date.parse(df),lab=[...new Set([0,.33,.67,1].map(q=>{const x=mes?f[Math.round(q*(f.length-1))][0]:iso(new Date(t0+q*(t1-t0)));return`<span>${w<1&&!mes?x.slice(8)+'/'+x.slice(5,7):+x.slice(5,7)+'/'+x.slice(0,4)}</span>`}))].join('');
   let refs=[],nota='',leg;
   let marcas=[];
   if(name.startsWith('NTN-B')){const vs=await robo('ntnbpv').catch(()=>[]);if(n!=run)return;const atual=vs.at(-1)?.[1],na=vs.filter(x=>x[0]>f[0][0]&&x[0]<=df);marcas=na.map(([x,y])=>[x,y]);
@@ -284,7 +288,7 @@ const amplia=i=>{volta0=document.activeElement;some();amp=i;$('amp').hidden=fals
 const fecha=()=>{if(amp<0)return;some();amp=-1;arr=null;$('amp').hidden=true;$('app').inert=false;document.body.style.overflow='';volta0?.focus?.({preventScroll:true,focusVisible:false})};
 $('ch').onclick=e=>{const b=e.target.closest('[data-x]'),g=e.target.closest('.gx');if(b)amplia(+b.dataset.x);else if(g&&e.pointerType=='mouse')amplia([...$('ch').children].indexOf(g.closest('.c')))};
 $('ax').onclick=fecha;document.addEventListener('keydown',e=>{if(e.key=='Escape')fecha()});
-$('aw').onclick=e=>{const b=e.target.closest('button');if(b)muda(b.dataset.j*12,0)};
+$('aw').onclick=clicaJan;
 // ---- estudos: setas de medição no gráfico ampliado. EST guarda, por dado, [data inicial, data final, presa]
 const MEDE=['IBOV','S&P 500','NASDAQ','DI 5 ANOS','NTN-B PRINCIPAL'],MAXS=5,EST={};let arr=null;
 const alvo=()=>amp<0?null:R[reg][amp],gAmp=()=>$('ac').querySelector('.gx');
@@ -359,12 +363,12 @@ $('abas').onclick=e=>{const b=e.target.closest('button');if(!b)return;reg=b.data
 $('tel').onclick=()=>{const f=document.body.classList.toggle('fone');$('tel').textContent=f?'Computador':'Celular';$('tel').setAttribute('aria-pressed',f);some();scrollTo(0,0);$('app').scrollTop=0};
 const hora=()=>$('hr').textContent='Consultado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
 const sync=()=>{cache={};load(true);focus();hora()};
-const recarrega=()=>{try{sessionStorage.setItem('volta',JSON.stringify([reg,per,scrollY,document.body.classList.contains('fone'),$('app').scrollTop,SEL,EST]))}catch(e){}location.reload()};
+const recarrega=()=>{try{sessionStorage.setItem('volta',JSON.stringify([reg,per,scrollY,document.body.classList.contains('fone'),$('app').scrollTop,SEL,EST,ytd]))}catch(e){}location.reload()};
 const aberta=Date.now(),auto=()=>LOCAL&&Date.now()-aberta>18e5&&!$('fwt')?.value&&!ativo&&amp<0?recarrega():sync();
 setInterval(auto,3e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)auto()});
-$('win').onclick=e=>{const b=e.target.closest('button');if(b)muda(b.dataset.j*12,0)};$('rf').onclick=()=>LOCAL?recarrega():sync();
+$('win').onclick=clicaJan;$('rf').onclick=()=>LOCAL?recarrega():sync();
 let volta=null;try{volta=JSON.parse(sessionStorage.getItem('volta'));sessionStorage.removeItem('volta')}catch(e){}
-if(volta&&R[volta[0]]){Object.assign(EST,volta[6]);reg=volta[0];for(const r in SEL)if(volta[5]?.[r]?.length)SEL[r]=volta[5][r];if(Array.isArray(volta[1])){per=volta[1];marcaJan()}if(volta[3])$('tel').click()}
+if(volta&&R[volta[0]]){Object.assign(EST,volta[6]);reg=volta[0];for(const r in SEL)if(volta[5]?.[r]?.length)SEL[r]=volta[5][r];if(Array.isArray(volta[1])){per=volta[1];ytd=!!volta[7];marcaJan()}if(volta[3])$('tel').click()}
 abas();market();load();focus();hora();
 if(volta)setTimeout(()=>{scrollTo(0,volta[2]);$('app').scrollTop=volta[4]},400);
 </script></body></html>
