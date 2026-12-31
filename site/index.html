@@ -289,8 +289,8 @@ const fecha=()=>{if(amp<0)return;some();amp=-1;arr=null;$('amp').hidden=true;$('
 $('ch').onclick=e=>{const b=e.target.closest('[data-x]'),g=e.target.closest('.gx');if(b)amplia(+b.dataset.x);else if(g&&e.pointerType=='mouse')amplia([...$('ch').children].indexOf(g.closest('.c')))};
 $('ax').onclick=fecha;document.addEventListener('keydown',e=>{if(e.key=='Escape')fecha()});
 $('aw').onclick=clicaJan;
-// ---- estudos: setas de medição no gráfico ampliado. EST guarda, por dado, [data inicial, data final, presa]
-const MEDE=['IBOV','S&P 500','NASDAQ','DI 5 ANOS','NTN-B PRINCIPAL'],MAXS=5,EST={};let arr=null;
+// ---- estudos: setas de medição no gráfico ampliado. Em juros e moedas, a diferença vem antes da variação em %. EST guarda, por dado, [data inicial, data final, presa]
+const MEDE=['IBOV','S&P 500','NASDAQ','DI 5 ANOS','NTN-B PRINCIPAL','USD/BRL','EUR/BRL','EUR/USD','DXY'],MAXS=5,EST={};let arr=null;
 const alvo=()=>amp<0?null:R[reg][amp],gAmp=()=>$('ac').querySelector('.gx');
 function estudos(){const r=alvo(),g=gAmp(),ok=!!r&&MEDE.includes(r[0]);$('me').hidden=!ok;$('amp').classList.toggle('md',ok);if(!ok||!g){$('mt').textContent='';return}
  const l=EST[r[0]]||=[],o=G[g.dataset.g],W=g.clientWidth,H=g.querySelector('svg').clientHeight,ps=l.filter(x=>x[2]).length;
@@ -299,7 +299,7 @@ function estudos(){const r=alvo(),g=gAmp(),ok=!!r&&MEDE.includes(r[0]);$('me').h
  const its=l.map((x,k)=>{const i=perto(x[0]),j=perto(x[1]);if(i<0||j<0||i==j){fora++;return}const q=n=>[o.X(o.d[n][0])/1000*W,o.Yv(o.d[n][1])/100*H];return{k,p:x[2],i,j,a:q(i),b:q(j)}}).filter(Boolean).sort((a,b)=>b.p-a.p);
  g.insertAdjacentHTML('beforeend',`<svg class="sv" viewBox="0 0 ${W} ${H}">${its.map(({p,a,b})=>{const n=Math.atan2(b[1]-a[1],b[0]-a[0]),f=z=>`${b[0]-11*Math.cos(n+z)},${b[1]-11*Math.sin(n+z)}`;
   return`<path d="M${a}L${b}"${p?'':' stroke-dasharray="5 4"'}/><path d="M${f(.42)}L${b}L${f(-.42)}"/><circle cx="${a[0]}" cy="${a[1]}" r="3"/>`}).join('')}</svg>`);
- for(const s of its){const va=o.d[s.i][1],vb=o.d[s.j][1],df=vb-va,pc=sg((vb/va-1)*100)+'%',tx=r[1]=='p',vl=tx?sg(df)+' p.p.':sg(df,r[1]=='i'?2:0)+' pts',da=iso(new Date(o.d[s.i][0])),db=iso(new Date(o.d[s.j][0]));
+ for(const s of its){const va=o.d[s.i][1],vb=o.d[s.j][1],df=vb-va,pc=sg((vb/va-1)*100)+'%',moeda={r:'R$ ',d:'US$ '}[r[1]],tx=r[1]=='p'||!!moeda,vl=moeda?sg(df,r[1]=='d'?4:2).replace(/^([+−-]?)/,'$1'+moeda.replace('$','$$$$')):tx?sg(df)+' p.p.':sg(df,r[1]=='i'?2:0)+' pts',da=iso(new Date(o.d[s.i][0])),db=iso(new Date(o.d[s.j][0]));
   const e=document.createElement('div');e.className='sl'+(s.p?' ps':'');
   e.innerHTML=`<b class="${cls(df,r[2])}">${tx?vl:pc} <span>(${tx?pc:vl})</span></b><small>${br(da)} a ${br(db)}</small>${o.leg&&o.leg(da)!=o.leg(db)?'<small>O título mudou no período</small>':''}${s.p?`<button data-tira="${s.k}" aria-label="Remover esta seta" title="Remover">✕</button>`:''}`;
   g.append(e);const w=e.offsetWidth,h=e.offsetHeight;let bom=null;
